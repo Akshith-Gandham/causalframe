@@ -73,7 +73,13 @@ def test_float_noise_is_not_a_leak() -> None:
     assert not audit(f, panel(1)).leaked
 
 
-def test_sparse_trigger_needs_more_cuts() -> None:
+def test_sparse_trigger_missed_without_gap_probe() -> None:
     fn, _ = LEAKY["bfill"]
-    hits = sum(audit(fn, panel(s), seed=s, k=8).leaked for s in range(40))
+    base = ("nan", "shock", "permute")
+    hits = sum(audit(fn, panel(s), seed=s, k=8, probes=base).leaked for s in range(40))
     assert 0.6 < hits / 40 < 1.0
+
+
+def test_gap_probe_catches_sparse_trigger() -> None:
+    fn, _ = LEAKY["bfill"]
+    assert all(audit(fn, panel(s), seed=s, k=8).leaked for s in range(40))

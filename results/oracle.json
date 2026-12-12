@@ -1,7 +1,7 @@
 {
  "manifest": {
-  "git_sha": "78f6ec4",
-  "dirty": false,
+  "git_sha": "24ce96e",
+  "dirty": true,
   "config": {},
   "data_sha256": {},
   "seeds": [
@@ -9,12 +9,10 @@
   ],
   "python": "3.11.12",
   "platform": "Windows-10-10.0.26300-SP0",
-  "wall_seconds": 44.6
+  "wall_seconds": 47.4
  },
  "metrics": {
-  "mislabeled": [
-   "B04"
-  ],
+  "mislabeled": [],
   "n_cases": 91,
   "hits": {
    "K01": 0,
@@ -52,7 +50,7 @@
    "B01": 1,
    "B02": 1,
    "B03": 1,
-   "B04": 0,
+   "B04": 1,
    "B05": 1,
    "B06": 1,
    "B07": 1,

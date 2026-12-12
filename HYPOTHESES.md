@@ -6,7 +6,7 @@ Written and committed before any benchmark or autopsy run. Anything added later 
 
 - Strategy: callable `f(data) -> output`. `data` is a time-indexed DataFrame. `output` has one row per input row.
 - Leak: some output row `r` changes when input rows after `r` are changed (non-causal), or the pipeline fits/validates on information not available at the decision time (class F, G).
-- Probes: `nan` (rows after cut set to NaN), `shock` (rows after cut multiplied by 1e3 and shifted by 1e9), `permute` (rows after cut shuffled). Default `K=8` cuts, seed fixed. Comparison `rtol=1e-9, atol=1e-12`, NaN equal to NaN.
+- Probes (original, see AMENDMENT 1 below for the added `gap` probe): `nan` (rows after cut set to NaN), `shock` (rows after cut multiplied by 1e3 and shifted by 1e9), `permute` (rows after cut shuffled). Default `K=8` cuts, seed fixed. Comparison `rtol=1e-9, atol=1e-12`, NaN equal to NaN.
 - `truncate` (compare `f(data[:c+1])` with `f(data)[:c+1]`) is reported as an ablation, not part of the default detector, because CV and warm-up geometry make clean pipelines length dependent.
 - Detectors scored: (1) `static_ast` (in-repo, follows calls to module-level helpers), (2) `canary` (default probes), (3) `hybrid` = flags if `static_ast` or `canary` flags, plus the sklearn splitter check on class F. The runtime taint layer is Stage 3 and is NOT part of "hybrid" in Stage 1.
 - Mutant classes: A misaligned shift/offset, B backward fill or centered window, C full-sample statistics (scaler, PCA, hedge ratio, z-score), D target-derived feature, E resample / forward `merge_asof` / look-ahead alignment, F non-purged CV or fit-before-split, G universe selection and unlagged corporate-action style leaks.
@@ -53,3 +53,9 @@ Kill criterion: overhead > 5x raw pandas on the benchmark panels, or large dispa
 ## Multiple testing
 
 H1a is the single primary hypothesis for Stage 1. H1b, H1c and H2 are descriptive with CIs; no p-value claims. Per-class recall rows are not tested individually.
+
+## Amendments
+
+- AMENDMENT 1, 2026-12-12, after dev run 1 and before any test run. Dev run 1 (`results/dev_run1.json`, seed 0, probes nan/shock/permute): canary recall 17/20, with both sparse-NaN fill leaks (B01 bfill, B03 interpolate) missed because a random cut rarely lands on a NaN row. Added probe `gap`: blank 3 rows ending at the cut, then compare `f(masked)` with `f(masked + shocked future)` on rows <= cut. Clean causal functions are unaffected by construction. The default probe list is now nan, shock, permute, gap. Dev run 1 stays reported. The static AST rule list was not changed after seeing dev results. Its dev false positives (label `shift(-h)` in K04, K06) are kept as a real limitation of static rules.
+- Checked before scoring: `scripts/01_oracle.py` perturbs at every cut with three probes on a third seed (500). All 21 controls were clean. One mutant (B04) was not observably leaky and was rewritten before any detector scoring.
+- AMENDMENT 2, 2026-12-12, after dev run 2 and before any test run. Dev run 2 (`results/dev_run2.json`): canary 19/20, hybrid 20/20 but 2 of 6 dev controls flagged, both by the static `NEG_SHIFT` rule on label construction (`shift(-h)` then lagged). The test controls contain the same pattern (K08, K19), so the pre-registered hybrid is expected to miss the false-positive half of G1a. The primary H1a verdict stays on the pre-registered hybrid (static or canary or splitter). Added a secondary, explicitly post-hoc variant `canary+splitter` (no static rules) to the same test run so the cost of the static component is visible. It does not replace the primary verdict.

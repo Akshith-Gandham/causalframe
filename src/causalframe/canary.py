@@ -17,7 +17,8 @@ import pandas as pd
 Strategy = Callable[[pd.DataFrame], Any]
 Array = npt.NDArray[np.float64]
 
-DEFAULT_PROBES: tuple[str, ...] = ("nan", "shock", "permute")
+DEFAULT_PROBES: tuple[str, ...] = ("nan", "shock", "permute", "gap")
+GAP_WIDTH = 3
 SHOCK_SCALE = 1e3
 SHOCK_SHIFT = 1e9
 
@@ -68,6 +69,14 @@ def perturb(data: pd.DataFrame, start: int, probe: str, rng: np.random.Generator
     else:
         raise ValueError(f"unknown probe {probe!r}")
     out.iloc[start:, cols] = block
+    return out
+
+
+def blank_block(data: pd.DataFrame, cut: int, width: int = GAP_WIDTH) -> pd.DataFrame:
+    """Return a copy with the `width` rows ending at `cut` set to NaN (numeric columns)."""
+    out = data.copy()
+    cols = _numeric_cols(out)
+    out.iloc[max(0, cut - width + 1) : cut + 1, cols] = np.nan
     return out
 
 
@@ -157,17 +166,24 @@ def audit(
         for cut in cuts:
             c = int(cut)
             try:
-                pert = perturb(data, c + 1, probe, np.random.default_rng(seed + c))
+                if probe == "gap":
+                    masked = blank_block(data, c)
+                    ref = _as_array(fn(masked), n)
+                    pert = perturb(masked, c + 1, "shock", np.random.default_rng(seed + c))
+                    rep.calls += 1
+                else:
+                    ref = base
+                    pert = perturb(data, c + 1, probe, np.random.default_rng(seed + c))
                 out = _as_array(fn(pert), n)
                 rep.calls += 1
-                rows = np.flatnonzero(_changed_rows(base[: c + 1], out[: c + 1], rtol, atol))
+                rows = np.flatnonzero(_changed_rows(ref[: c + 1], out[: c + 1], rtol, atol))
             except Exception as exc:  # noqa: BLE001
                 rep.errors.append(f"{probe}@{c}: {type(exc).__name__}: {exc}")
                 continue
             if rows.size:
                 r = int(rows[0])
                 lead = None
-                if localize:
+                if localize and probe != "gap":
                     lead_probe = probe if probe != "permute" else "shock"
                     try:
                         lead, used = _lead(fn, data, base, r, lead_probe, seed, rtol, atol)
@@ -177,5 +193,43 @@ def audit(
                 rep.leaks.append(Leak(probe, c, r, lead))
                 rep.leaked = True
                 break
+    rep.seconds = time.perf_counter() - t0
+    return rep
+
+
+def audit_truncation(
+    fn: Strategy,
+    data: pd.DataFrame,
+    *,
+    k: int = 8,
+    seed: int = 0,
+    rtol: float = 1e-9,
+    atol: float = 1e-12,
+    warmup_frac: float = 0.2,
+) -> CanaryReport:
+    """Prefix test: `fn(data[:c+1])` must equal `fn(data)[:c+1]`. Ablation, not the default."""
+    t0 = time.perf_counter()
+    n = len(data)
+    rep = CanaryReport(leaked=False)
+    rng = np.random.default_rng(seed)
+    try:
+        base = _as_array(fn(data), n)
+    except Exception as exc:  # noqa: BLE001
+        rep.errors.append(f"baseline: {type(exc).__name__}: {exc}")
+        return rep
+    pool = np.arange(int(n * warmup_frac), n - 1)
+    for cut in np.sort(rng.choice(pool, size=min(k, len(pool)), replace=False)):
+        c = int(cut)
+        try:
+            out = _as_array(fn(data.iloc[: c + 1]), c + 1)
+            rep.calls += 1
+        except Exception as exc:  # noqa: BLE001
+            rep.errors.append(f"truncate@{c}: {type(exc).__name__}: {exc}")
+            continue
+        rows = np.flatnonzero(_changed_rows(base[: c + 1], out, rtol, atol))
+        if rows.size:
+            rep.leaks.append(Leak("truncate", c, int(rows[0]), None))
+            rep.leaked = True
+            break
     rep.seconds = time.perf_counter() - t0
     return rep
