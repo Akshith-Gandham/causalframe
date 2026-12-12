@@ -94,6 +94,22 @@ for sp, tag in (("test", "test"), ("heldout", "held-out")):
 add("t.overhead.small", "Taint overhead, median over ops, 500x8", "results/taint2_test.json", "overhead.500x8.median", 0.5, "ratio to plain pandas, best of repeats")
 add("t.overhead.large", "Taint overhead, median over ops, 5000x50", "results/taint2_test.json", "overhead.5000x50.median", 0.5)
 add("t.overhead.ffill", "Taint overhead, ffill, 500x8 (worst op)", "results/taint2_test.json", "overhead.500x8.ffill", 8.0)
+W = "results/realworld_ta.json"
+WC = "Real code, ta (bukosabino/ta) at commit a890410, function API, SPY and AAPL first 800 trading days, 10 audit seeds, flag on either frame"
+add("w.ta.funcs", "ta: public indicator functions audited", W, "n_funcs", 1e-9, WC)
+add("w.ta.variants", "ta: function/option variants audited", W, "n_variants", 1e-9, WC)
+add("w.ta.flagged", "ta: variants flagged by the canary", W, "n_flagged", 1e-9, WC)
+add("w.ta.errored", "ta: variants that errored on every frame", W, "n_errored", 1e-9, WC)
+Q = "results/realworld_qt.json"
+QC = "Real code, je-suis-tm/quant-trading signal functions run on pandas 1.5.3, SPY and AAPL first 600 trading days, 10 audit seeds"
+add("w.qt.cases", "quant-trading: signal functions audited", Q, "n", 1e-9, QC)
+TT = "results/triage_ta.json"
+TQ = "results/triage_qt.json"
+SR = "results/shooting_star_repro.json"
+add("w.star.spy.removed", "Shooting Star (relaxed params): SPY entries removed by changing only the next day's High", SR, "cases.SPY.relaxed.removed_by_changing_only_next_day_high", 1e-9, "Default params produce 0 entries on SPY and AAPL")
+add("w.star.spy.entries", "Shooting Star (relaxed params): SPY entries tested", SR, "cases.SPY.relaxed.tested", 1e-9)
+add("w.star.aapl.removed", "Shooting Star (relaxed params): AAPL entries removed by changing only the next day's High", SR, "cases.AAPL.relaxed.removed_by_changing_only_next_day_high", 1e-9)
+add("w.star.aapl.entries", "Shooting Star (relaxed params): AAPL entries tested", SR, "cases.AAPL.relaxed.tested", 1e-9)
 with open("CLAIMS.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()

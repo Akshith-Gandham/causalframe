@@ -16,7 +16,7 @@ res = {}
 for t in ["SPY", "AAPL"]:
     df = raw(t)
     d = {}
-    for lb, bs in [(0.2, 0.5), (5.0, 20.0)]:
+    for name, lb, bs in [("default", 0.2, 0.5), ("relaxed", 5.0, 20.0)]:
         b = gen(df, lb, bs)
         ent = np.flatnonzero((b.signals == -1).to_numpy())
         removed = 0
@@ -25,7 +25,7 @@ for t in ["SPY", "AAPL"]:
             col = d2.columns.get_loc("High")
             d2.iloc[i + 1, col] = d2.iloc[i, col] * 1.5
             removed += int(gen(d2, lb, bs).signals.iloc[i] != -1)
-        d[f"lb={lb},body={bs}"] = {"entries": len(ent), "tested": int(min(20, len(ent))), "removed_by_changing_only_next_day_high": removed}
+        d[name] = {"entries": len(ent), "tested": int(min(20, len(ent))), "removed_by_changing_only_next_day_high": removed}
     res[t] = d
 print(res)
 write_result("results/shooting_star_repro.json", {"cases": res}, data_files=["data/realworld/SPY.csv", "data/realworld/AAPL.csv"])
