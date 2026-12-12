@@ -1,7 +1,7 @@
 {
  "manifest": {
-  "git_sha": "24ce96e",
-  "dirty": true,
+  "git_sha": "75d7c52",
+  "dirty": false,
   "config": {},
   "data_sha256": {},
   "seeds": [
@@ -9,7 +9,7 @@
   ],
   "python": "3.11.12",
   "platform": "Windows-10-10.0.26300-SP0",
-  "wall_seconds": 47.4
+  "wall_seconds": 43.7
  },
  "metrics": {
   "mislabeled": [],

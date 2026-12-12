@@ -1,6 +1,6 @@
 {
  "manifest": {
-  "git_sha": "b2b9172",
+  "git_sha": "75d7c52",
   "dirty": false,
   "config": {
    "block": 21,
@@ -21,7 +21,7 @@
   ],
   "python": "3.11.12",
   "platform": "Windows-10-10.0.26300-SP0",
-  "wall_seconds": 78.3
+  "wall_seconds": 65.4
  },
  "metrics": {
   "scenarios": {

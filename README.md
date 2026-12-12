@@ -107,7 +107,7 @@ Data under `data/` is not committed. Every number above is a row in `CLAIMS.csv`
 | r.canary.fp | Canary max false positives over seeds | 0 |  |
 | r.trunc.fp | Truncation mean false positives over seeds | 1 |  |
 | r.static.strict | Static hits excluding label-shift-only hits in D and F | 18 |  |
-| r.latency.median | Canary median seconds, single process | 0.04964 |  |
+| r.latency.median | Canary median seconds, single process | 0.05227 |  |
 | a.A0_full_sample_ic.sharpe | Sharpe, full-sample IC weights | -1.072 | -1.676 to -0.5336 |
 | a.A0_full_sample_ic.maxdd | Max drawdown, full-sample IC weights | -0.749 | -0.8903 to -0.5151 |
 | a.A0_full_sample_ic.ic | Mean IC of combined alpha, full-sample IC weights | 0.01042 | -0.0003464 to 0.02042 |

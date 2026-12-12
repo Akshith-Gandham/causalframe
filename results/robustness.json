@@ -1,7 +1,7 @@
 {
  "manifest": {
-  "git_sha": "b2b9172",
-  "dirty": true,
+  "git_sha": "75d7c52",
+  "dirty": false,
   "config": {
    "panel_seed": 1000
   },
@@ -40,7 +40,7 @@
   ],
   "python": "3.11.12",
   "platform": "Windows-10-10.0.26300-SP0",
-  "wall_seconds": 98.9
+  "wall_seconds": 107.9
  },
  "metrics": {
   "canary": {
@@ -228,9 +228,9 @@
    "label_shift_only_hits": 12
   },
   "single_process_latency": {
-   "median_s": 0.04963779999525286,
-   "p95_s": 0.7749956400017249,
-   "max_s": 2.1628906999976607
+   "median_s": 0.05227200000081211,
+   "p95_s": 0.8017067000037055,
+   "max_s": 2.2072447999962606
   }
  }
 }
