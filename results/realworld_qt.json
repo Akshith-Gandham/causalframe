@@ -1,7 +1,7 @@
 {
  "manifest": {
-  "git_sha": "9306b97",
-  "dirty": true,
+  "git_sha": "63af9bd",
+  "dirty": false,
   "config": {},
   "data_sha256": {
    "data/realworld/SPY.csv": "5f531b6dc32d2a21fc5146c38e2d55c38686f521981027239e08c82d9e3c020a",
@@ -21,7 +21,7 @@
   ],
   "python": "3.11.12",
   "platform": "Windows-10-10.0.26300-SP0",
-  "wall_seconds": 869.7
+  "wall_seconds": 297.0
  },
  "metrics": {
   "n": 8,
