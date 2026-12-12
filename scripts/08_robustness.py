@@ -14,6 +14,7 @@ from causalframe.stats import wilson
 warnings.simplefilter("ignore")
 ap = argparse.ArgumentParser()
 ap.add_argument("--seed", type=int, default=1000)
+ap.add_argument("--split", default="test")
 ap.add_argument("--audit-seeds", type=int, default=30)
 ap.add_argument("--first-run", default="results/test_run1.json")
 ap.add_argument("--out", required=True)
@@ -30,7 +31,7 @@ def run(job):
 
 if __name__ == "__main__":
     t0 = time.time()
-    cases = [c for c in load_all() if c.split == "test"]
+    cases = [c for c in load_all() if c.split == args.split]
     kind = {c.id: c.kind for c in cases}
     cls = {c.id: c.cls for c in cases}
     jobs = [(c.id, s) for c in cases for s in range(args.audit_seeds)]
@@ -71,4 +72,4 @@ if __name__ == "__main__":
         lat.append(time.perf_counter() - t)
     out["single_process_latency"] = {"median_s": float(np.median(lat)), "p95_s": float(np.quantile(lat, 0.95)), "max_s": float(max(lat))}
     print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "case_rate"} if isinstance(v, dict) and "case_rate" in v else v for k, v in out.items()}, indent=1))
-    write_result(args.out, out, seeds=list(range(args.audit_seeds)), config={"panel_seed": args.seed}, started=t0)
+    write_result(args.out, out, seeds=list(range(args.audit_seeds)), config={"panel_seed": args.seed, "split": args.split}, started=t0)

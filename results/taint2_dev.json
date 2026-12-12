@@ -1,0 +1,361 @@
+{
+ "manifest": {
+  "git_sha": "f832001",
+  "dirty": false,
+  "config": {
+   "split": "dev"
+  },
+  "data_sha256": {},
+  "seeds": [
+   0
+  ],
+  "python": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 2.9
+ },
+ "metrics": {
+  "n_mut": 20,
+  "hits": 8,
+  "recall": 0.4,
+  "recall_ci": [
+   0.21880653127178018,
+   0.6134185007652458
+  ],
+  "gap_mut": 12,
+  "clean_mut": 0,
+  "n_ctl": 6,
+  "fp": 0,
+  "gap_ctl": 3,
+  "clean_ctl": 3,
+  "silent_miss_mut": 0,
+  "by_class": {
+   "A": {
+    "hits": 2,
+    "gap": 1,
+    "n": 3
+   },
+   "B": {
+    "hits": 2,
+    "gap": 1,
+    "n": 3
+   },
+   "C": {
+    "hits": 1,
+    "gap": 2,
+    "n": 3
+   },
+   "D": {
+    "hits": 1,
+    "gap": 2,
+    "n": 3
+   },
+   "E": {
+    "hits": 0,
+    "gap": 3,
+    "n": 3
+   },
+   "F": {
+    "hits": 0,
+    "gap": 3,
+    "n": 3
+   },
+   "G": {
+    "hits": 2,
+    "gap": 0,
+    "n": 2
+   }
+  },
+  "gap_reasons": [
+   [
+    "no taint rule for .to_numpy",
+    9
+   ],
+   [
+    "no taint rule for .resample",
+    2
+   ],
+   [
+    "no taint rule for .interpolate",
+    1
+   ],
+   [
+    "no taint rule for .device",
+    1
+   ],
+   [
+    "no taint rule for .add_suffix",
+    1
+   ],
+   [
+    "no taint rule for .groupby",
+    1
+   ]
+  ],
+  "cases": [
+   {
+    "id": "K01",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0020874000038020313
+   },
+   {
+    "id": "K02",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "clean",
+    "gap": null,
+    "lead": null,
+    "seconds": 0.003646400000434369
+   },
+   {
+    "id": "K03",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "clean",
+    "gap": null,
+    "lead": null,
+    "seconds": 0.0020364999945741147
+   },
+   {
+    "id": "K04",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "clean",
+    "gap": null,
+    "lead": null,
+    "seconds": 0.0017682000034255907
+   },
+   {
+    "id": "K05",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 7.54000066081062e-05
+   },
+   {
+    "id": "K06",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0009428000048501417
+   },
+   {
+    "id": "A01",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 2.0,
+    "seconds": 0.002036200006841682
+   },
+   {
+    "id": "A02",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 1.0,
+    "seconds": 0.0018240999925183132
+   },
+   {
+    "id": "A03",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0007314000104088336
+   },
+   {
+    "id": "B01",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 1.0,
+    "seconds": 0.0019318000122439116
+   },
+   {
+    "id": "B02",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 3.0,
+    "seconds": 0.0015294000040739775
+   },
+   {
+    "id": "B03",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .interpolate",
+    "lead": null,
+    "seconds": 7.129998994059861e-05
+   },
+   {
+    "id": "C01",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 499.0,
+    "seconds": 0.0024988000077428296
+   },
+   {
+    "id": "C02",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .device",
+    "lead": null,
+    "seconds": 0.0008820999937597662
+   },
+   {
+    "id": "C03",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0009437999979127198
+   },
+   {
+    "id": "D01",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 5.0,
+    "seconds": 0.0016931999998632818
+   },
+   {
+    "id": "D02",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0008443000115221366
+   },
+   {
+    "id": "D03",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.000557100007426925
+   },
+   {
+    "id": "E01",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .add_suffix",
+    "lead": null,
+    "seconds": 0.002071399998385459
+   },
+   {
+    "id": "E02",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .groupby",
+    "lead": null,
+    "seconds": 0.0007557000062661245
+   },
+   {
+    "id": "E03",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 7.720000576227903e-05
+   },
+   {
+    "id": "F01",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0010664000001270324
+   },
+   {
+    "id": "F02",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.001030900006298907
+   },
+   {
+    "id": "F03",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0010646999871823937
+   },
+   {
+    "id": "G01",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 479.0,
+    "seconds": 0.00450559999444522
+   },
+   {
+    "id": "G02",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 479.0,
+    "seconds": 0.004683899998781271
+   }
+  ],
+  "overhead": {
+   "500x8": {
+    "shift": 4.436838989301286,
+    "pct_change": 3.2654656532669786,
+    "rolling_mean": 1.9398761453199769,
+    "rolling_std": 1.685121061192118,
+    "expanding_mean": 1.9898772114993177,
+    "cumsum": 2.159533772344558,
+    "arith": 4.060804545315944,
+    "rank_axis1": 1.937500159560481,
+    "ffill": 16.0360925232362,
+    "zscore_expanding": 2.515008596986955,
+    "ewm": 2.134223033352557,
+    "median": 2.159533772344558
+   },
+   "5000x50": {
+    "shift": 3.7528047966452176,
+    "pct_change": 2.3956031786932184,
+    "rolling_mean": 1.8691372197185772,
+    "rolling_std": 1.5529458790337622,
+    "expanding_mean": 1.9768600976589445,
+    "cumsum": 2.1573601432057994,
+    "arith": 2.8364139866641236,
+    "rank_axis1": 1.2899725864959652,
+    "ffill": 2.435802819552327,
+    "zscore_expanding": 2.1559432096557303,
+    "ewm": 2.2649812751050344,
+    "median": 2.1573601432057994
+   }
+  }
+ }
+}
