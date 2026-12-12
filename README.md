@@ -2,9 +2,9 @@
 
 ![python](https://img.shields.io/badge/python-3.11%2B-blue) ![mypy](https://img.shields.io/badge/mypy-strict-blue) ![ruff](https://img.shields.io/badge/lint-ruff-informational) ![license](https://img.shields.io/badge/license-MIT-green)
 
-**Question.** Can a perturbation test ("change the future, see whether the past moves") find look-ahead leaks that a static linter misses, and what does it show when pointed at a real factor backtest?
-**Result.** On a benchmark I wrote myself, the canary catches 47 of 50 seeded leaks with 0 of 15 clean controls flagged (95.1% mean recall over 30 random cut draws); a static AST linter catches 30 of 50, and only 18 of 50 once bare label-construction `shift(-h)` hits are discounted. Pointing the same idea at an existing S&P 500 factor pipeline, its headline Sharpe of -0.24 falls to -1.61 once the IC weights respect the 5-day label horizon.
-**Limits.** The method is not new (freqtrade, `futureleak`, `peekahead` do it). The benchmark is author-written, so recall is not a measure on arbitrary code. The pre-registered target (hybrid recall at least 92% with at most 1 of 15 false positives) was missed on the false-positive half. The survivorship layer is a partial reconstruction.
+**Question.** Can a perturbation test ("change the future, see whether the past moves") find look-ahead leaks that a static linter misses, how does it compare with the published tools that already do this, and what does it show when pointed at a real factor backtest?
+**Result.** On an independently authored held-out set of 47 leaks and 15 clean controls, my canary catches 40 (85%) with 0 false positives; `peekahead` catches 41 and `futureleak` 39, so on this task the method is a tie with published tools, not an improvement. Every perturbation tool finds 37 of 37 leaks outside the hard class and only 2 to 4 of 10 in it. Static linters find 3 to 21 of 47. On the existing factor pipeline, the headline Sharpe of -0.24 falls to -1.61 once IC weights respect the 5-day label horizon.
+**Limits.** The canary method is not new. My own 50-leak test set is author-written, and the pre-registered target there (hybrid recall at least 92% with at most 1 of 15 false positives) was missed on the false-positive half. The runtime taint layer flags only 3 of 47 held-out leaks because most code escapes to numpy. Survivorship in the autopsy is a partial reconstruction.
 
 ![detector comparison](charts/detector_comparison.png)
 
@@ -13,7 +13,7 @@
 - Counterfactual canary (`src/causalframe/canary.py`): perturbs rows after a cut (NaN, shock, permutation, a blanked gap), compares output rows at or before the cut, and bisects for the farthest source row. Prior art: see [docs/PRIOR_ART.md](docs/PRIOR_ART.md). I did not read the code of those tools and did not run them; the static baseline here is my own reimplementation of the public linters' rule lists, not those tools.
 - Static AST baseline (`static_ast.py`): negative shifts, backward fill, centered windows, full-sample statistics/scalers, forward `merge_asof`, shuffled splits, future indexing, following calls into helpers.
 - CV splitter check (`sklearn_audit.py`): flags train/test label-window overlap. It is given the splitter and the label horizon as input.
-- Not built: the runtime taint layer (`CausalArray`) from the original plan. It was a stretch goal and was not started.
+- Runtime taint (`taint.py`): `CausalFrame` carries, per cell, the latest source row that contributed; unsupported operations raise a gap instead of dropping taint. Opt-in debug mode, see below.
 
 ## Benchmark (test split, run once)
 
@@ -33,6 +33,41 @@
 - Truncation scores well here but flags length-dependent clean code (the purged-CV control K08 on test, an adaptive-window control on dev), which is why it was not the default.
 - Cost: median 0.05 s per canary audit single process on a 500 x 8 panel, p95 0.77 s.
 - Known blind spots, with no mutants in the benchmark to measure them: unseeded randomness (reported as `nondeterministic`, not clean or leaky), hidden state or caching, leaks that need rare conditions.
+
+## Independent held-out set and published tools
+
+A separate agent, shown no detector code, results or this repo's other corpora, wrote 47 mutants (classes A to G plus a hard class H: hidden state, caches, rare triggers, unseeded randomness, tiny leaks, label-dependence) and 15 controls. It was frozen in git (commit a718a4b) and each detector was scored on it once, on a panel seed chosen in advance. The published tools (`peekahead`, `futureleak`, `quant-backtest-guard`, `qtype`) were run as published through adapters in `scripts/12_external.py`; static tools were given the function plus the helpers it calls.
+
+![held-out comparison](charts/heldout_comparison.png)
+
+| Detector | Held-out recall | Wilson 95% | Controls flagged | My test split |
+|---|---|---|---|---|
+| peekahead | 41/47 | 75% to 94% | 0/15 | 50/50, 1/15 flagged |
+| Canary (mine) | 40/47 | 72% to 93% | 0/15 | 47/50, 0/15 flagged |
+| futureleak | 39/47 | 70% to 91% | 0/15 | 49/50, 1/15 flagged |
+| Static AST (mine) | 21/47 | 31% to 59% | 6/15 | 30/50, 2/15 flagged |
+| quant-backtest-guard | 7/47 | 7% to 28% | 2/15 | 13/50, 0/15 flagged |
+| qtype | 3/47 | 2% to 17% | 1/15 | 6/50, 0/15 flagged |
+
+- **Pre-registered predictions that held:** canary recall below 94% (85%); class H mostly missed (canary 3/10, peekahead 4/10, futureleak 2/10); static below 60% (45%).
+- **One that did not:** I expected independent mutants to be harder for the canary than my own. They were not: on the 37 non-H held-out mutants all three perturbation tools score 37/37. Everything the held-out set adds is in class H.
+- **Why class H is missed.** Value perturbation cannot see a cache keyed on column names (X38), a leak that fires only if a move exceeds 25% (X39), only on one calendar date (X40), only on column reordering (X46), or through the index labels alone (X45). Length-based truncation catches some of these (X41, X43, X45) at the price of flagging length-dependent clean code. My canary reports unseeded randomness (X43) as `nondeterministic`, which counts as a miss, not as clean.
+- **peekahead's one-mutant edge** is within noise. It uses row removal plus perturbation. On my test split it also flagged the purged-CV control K08, which the canary did not.
+- The static AST rows are inflated for D and F: label construction with `shift(-h)` triggers the rule on every case in those classes, and also on 6 of the 15 held-out controls.
+- Audit-seed robustness on the held-out set: canary mean recall 82.9% over 30 random cut draws (79% to 85%), 0 false positives in every draw.
+
+## Runtime taint (debug mode)
+
+`CausalFrame` wraps a DataFrame and a parallel taint object. Elementwise ops take the max, rolling windows the window max, cumulative ops the running max, reductions over the time axis take the global max, `shift(-k)` and centered windows push taint to later rows. An output cell leaks if its taint is later than its own row label. Anything without a rule raises `TaintGap`; a gap is reported as unsupported, never as clean. Pre-registered kill criteria are in HYPOTHESES.md (amendment 4).
+
+| Split | Flagged | Hit a gap | Reported clean | Controls flagged |
+|---|---|---|---|---|
+| My test, 50 mutants | 11 | 39 | 0 | 0/15 |
+| Held-out, 47 mutants | 3 | 43 | 1 (X45, depends on index labels only) | 0/15 |
+
+- **Overhead passes the kill line:** median 2.2x on a 500 x 8 panel and 2.1x on 5000 x 50 across eleven pandas operations (shift, rolling, expanding, ewm, cumsum, ranks, arithmetic). Worst case is `ffill` at about 15x on the small panel.
+- **Coverage fails in practice.** 39 of 50 and 43 of 47 mutants escape through `.to_numpy()`, `resample`, `groupby` or similar. It is useful for pure-pandas feature code, and it localizes the first violating call site (`audit(..., trace=True)`), which the canary cannot. It is not a general checker.
+- The first held-out run reported one silent miss (X34, a column selection made by tainted values returned plain labels). Version 2 raises a gap there; both runs are in `CLAIMS.csv` (`t.v1.*`, `t.v2.*`). The remaining silent miss, X45, depends on index labels, which taint does not track.
 
 ## Point-in-time autopsy of an existing factor pipeline
 
@@ -150,6 +185,67 @@ Data under `data/` is not committed. Every number above is a row in `CLAIMS.csv`
 | a.fund.lag | Median days from fiscal period end to 10-K filing | 53 |  |
 | a.fund.B_roa_standalone_pe->B_roa_standalone_fi.sharpe | Change in Sharpe, period-end dating to filing dating, standalone ROA factor | -0.08126 | -0.2496 to 0.07959 |
 | a.fund.B_six_signal_purge5_pe->B_six_signal_purge5_fi.sharpe | Change in Sharpe, period-end dating to filing dating, six-signal portfolio | 0.01314 | -0.05279 to 0.07942 |
+| h.static_ast.hits | Held-out: Static AST mutants detected of 47 | 21 |  |
+| h.static_ast.recall | Held-out: Static AST recall | 0.4468 | 0.3141 to 0.5875 |
+| h.static_ast.fp | Held-out: Static AST controls flagged of 15 | 6 |  |
+| h.canary.hits | Held-out: Canary mutants detected of 47 | 40 |  |
+| h.canary.recall | Held-out: Canary recall | 0.8511 | 0.7231 to 0.9259 |
+| h.canary.fp | Held-out: Canary controls flagged of 15 | 0 |  |
+| h.hybrid.hits | Held-out: Pre-registered hybrid mutants detected of 47 | 42 |  |
+| h.hybrid.recall | Held-out: Pre-registered hybrid recall | 0.8936 | 0.7741 to 0.9537 |
+| h.hybrid.fp | Held-out: Pre-registered hybrid controls flagged of 15 | 6 |  |
+| h.truncation.hits | Held-out: Truncation mutants detected of 47 | 39 |  |
+| h.truncation.recall | Held-out: Truncation recall | 0.8298 | 0.6986 to 0.9111 |
+| h.truncation.fp | Held-out: Truncation controls flagged of 15 | 0 |  |
+| h.canary_splitter.hits | Held-out: Canary plus splitter mutants detected of 47 | 40 |  |
+| h.canary_splitter.recall | Held-out: Canary plus splitter recall | 0.8511 | 0.7231 to 0.9259 |
+| h.canary_splitter.fp | Held-out: Canary plus splitter controls flagged of 15 | 0 |  |
+| h.canary.classH | Held-out: canary hits in hard class H of 10 | 3 |  |
+| h.r.canary.mean | Held-out: canary mean recall over 30 audit seeds | 0.8291 |  |
+| h.r.canary.fp | Held-out: canary max false positives over 30 audit seeds | 0 |  |
+| x.test.peekahead.hits | test: peekahead mutants detected | 50 |  |
+| x.test.peekahead.recall | test: peekahead recall | 1 | 0.9287 to 1 |
+| x.test.peekahead.fp | test: peekahead controls flagged | 1 |  |
+| x.test.futureleak.hits | test: futureleak mutants detected | 49 |  |
+| x.test.futureleak.recall | test: futureleak recall | 0.98 | 0.895 to 0.9965 |
+| x.test.futureleak.fp | test: futureleak controls flagged | 1 |  |
+| x.test.quant_backtest_guard.hits | test: quant_backtest_guard mutants detected | 13 |  |
+| x.test.quant_backtest_guard.recall | test: quant_backtest_guard recall | 0.26 | 0.1587 to 0.3955 |
+| x.test.quant_backtest_guard.fp | test: quant_backtest_guard controls flagged | 0 |  |
+| x.test.qtype.hits | test: qtype mutants detected | 6 |  |
+| x.test.qtype.recall | test: qtype recall | 0.12 | 0.0562 to 0.238 |
+| x.test.qtype.fp | test: qtype controls flagged | 0 |  |
+| x.heldout.peekahead.hits | heldout: peekahead mutants detected | 41 |  |
+| x.heldout.peekahead.recall | heldout: peekahead recall | 0.8723 | 0.7483 to 0.9402 |
+| x.heldout.peekahead.fp | heldout: peekahead controls flagged | 0 |  |
+| x.heldout.futureleak.hits | heldout: futureleak mutants detected | 39 |  |
+| x.heldout.futureleak.recall | heldout: futureleak recall | 0.8298 | 0.6986 to 0.9111 |
+| x.heldout.futureleak.fp | heldout: futureleak controls flagged | 0 |  |
+| x.heldout.quant_backtest_guard.hits | heldout: quant_backtest_guard mutants detected | 7 |  |
+| x.heldout.quant_backtest_guard.recall | heldout: quant_backtest_guard recall | 0.1489 | 0.0741 to 0.2769 |
+| x.heldout.quant_backtest_guard.fp | heldout: quant_backtest_guard controls flagged | 2 |  |
+| x.heldout.qtype.hits | heldout: qtype mutants detected | 3 |  |
+| x.heldout.qtype.recall | heldout: qtype recall | 0.06383 | 0.0219 to 0.1716 |
+| x.heldout.qtype.fp | heldout: qtype controls flagged | 1 |  |
+| t.v1.test.hits | Runtime taint v1, test: mutants flagged | 11 |  |
+| t.v1.test.gap | Runtime taint v1, test: mutants hitting an unsupported operation | 39 |  |
+| t.v1.test.silent | Runtime taint v1, test: mutants reported clean (silent misses) | 0 |  |
+| t.v1.test.fp | Runtime taint v1, test: controls flagged | 0 |  |
+| t.v2.test.hits | Runtime taint v2, test: mutants flagged | 11 |  |
+| t.v2.test.gap | Runtime taint v2, test: mutants hitting an unsupported operation | 39 |  |
+| t.v2.test.silent | Runtime taint v2, test: mutants reported clean (silent misses) | 0 |  |
+| t.v2.test.fp | Runtime taint v2, test: controls flagged | 0 |  |
+| t.v1.heldout.hits | Runtime taint v1, held-out: mutants flagged | 3 |  |
+| t.v1.heldout.gap | Runtime taint v1, held-out: mutants hitting an unsupported operation | 43 |  |
+| t.v1.heldout.silent | Runtime taint v1, held-out: mutants reported clean (silent misses) | 1 |  |
+| t.v1.heldout.fp | Runtime taint v1, held-out: controls flagged | 0 |  |
+| t.v2.heldout.hits | Runtime taint v2, held-out: mutants flagged | 3 |  |
+| t.v2.heldout.gap | Runtime taint v2, held-out: mutants hitting an unsupported operation | 43 |  |
+| t.v2.heldout.silent | Runtime taint v2, held-out: mutants reported clean (silent misses) | 1 |  |
+| t.v2.heldout.fp | Runtime taint v2, held-out: controls flagged | 0 |  |
+| t.overhead.small | Taint overhead, median over ops, 500x8 | 2.251 |  |
+| t.overhead.large | Taint overhead, median over ops, 5000x50 | 2.292 |  |
+| t.overhead.ffill | Taint overhead, ffill, 500x8 (worst op) | 14.86 |  |
 <!--/CLAIMS-->
 
 </details>

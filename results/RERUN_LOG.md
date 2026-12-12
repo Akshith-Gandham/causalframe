@@ -11,3 +11,9 @@ Corpus change before any detector scoring: B04 rewritten after the oracle showed
 After the test run: no change to `benchmarks/`, `src/causalframe/canary.py`, `static_ast.py` or `sklearn_audit.py`.
 
 Autopsy (`results/autopsy.json`): a first version used an earnings-yield factor that mixed as-reported share counts with split-adjusted prices (a look-ahead found by the blind audit). It was replaced by return on assets before the reported run; the first version's numbers are not used.
+
+Follow-up (HYPOTHESES.md amendments 4 and 5):
+3. `benchmarks/heldout/` (62 cases) authored by a separate agent with no view of detector code or results; frozen at commit a718a4b before any scoring. Scored once each: `heldout_run1.json` (static, canary, truncation, splitter, hybrid, canary+splitter), `external_heldout.json`, `taint_heldout.json`. Panel seed 2000, chosen before authoring.
+4. External tools on dev and test: `external_dev.json`, `external_test.json`, each run once (tool commits recorded in the manifests).
+5. Taint v1 on dev, test, held-out (`taint_*.json`); taint v2 (guard on labels of tainted selections, `.add/.sub/.mul/.div` rules) rerun on all three (`taint2_*.json`) after the X34 silent miss. v1 numbers stay reported.
+6. `robustness_heldout.json`: 30 audit seeds on the held-out set, no detector change.
