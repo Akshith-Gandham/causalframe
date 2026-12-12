@@ -39,7 +39,7 @@ for v in json.load(open(tk)).values():
 cached = list(pd.read_parquet("../AlphaFactorResearch/data/sp500_close.parquet").columns)
 extra = list(pd.read_parquet("data/extra_close.parquet").columns)
 tickers = sorted(set(cached) | set(extra))
-concepts = [("NetIncomeLoss", "us-gaap"), ("WeightedAverageNumberOfDilutedSharesOutstanding", "us-gaap")]
+concepts = [("NetIncomeLoss", "us-gaap"), ("Assets", "us-gaap")]
 manifest = {}
 miss = []
 for i, t in enumerate(tickers):

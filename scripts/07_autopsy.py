@@ -108,7 +108,7 @@ def combine_ic(sig, ic, mode, lag=1, window=63, minp=10):
 
 
 def sharpe(r):
-    return (r.mean() * TD - RF) / (r.std() * np.sqrt(TD))
+    return (r.mean() * TD - RF) / (r.std(ddof=1) * np.sqrt(TD))
 
 
 def maxdd(r):
@@ -216,12 +216,12 @@ res, deltas = table(sc, steps)
 f_miss = 1 - (memU & avail).sum(axis=1) / mem.sum(axis=1)
 r4 = sc["A4_pit_gate_plus_recovered"]["port"].to_numpy()
 sens = {}
-for g in (-0.10, -0.05, 0.0, 0.05, 0.10):
+for g in (-0.5, -0.25, -0.10, 0.0, 0.10, 0.25, 0.5):
     rr = r4 - f_miss.reindex(dates).fillna(0).to_numpy() * g / TD
     sens[str(g)] = {"sharpe": float(sharpe(rr)), "maxdd": float(maxdd(rr))}
 cov["mean_missing_fraction"] = float(f_miss.mean())
 
-# fundamentals layer
+# fundamentals layer: annual ROA = NetIncomeLoss / Assets, price-free
 print("fundamentals", flush=True)
 sec_manifest = json.load(open("data/sec/manifest.json"))
 
@@ -234,11 +234,13 @@ def annual(ticker, tag):
     rows = []
     for unit in d["units"].values():
         for x in unit:
-            if x.get("fp") != "FY" or not str(x.get("form", "")).startswith("10-K") or "start" not in x:
+            if x.get("fp") != "FY" or not str(x.get("form", "")).startswith("10-K"):
                 continue
-            dur = (pd.Timestamp(x["end"]) - pd.Timestamp(x["start"])).days
-            if 340 <= dur <= 390:
-                rows.append((x["end"], x["filed"], x["val"]))
+            if "start" in x:
+                dur = (pd.Timestamp(x["end"]) - pd.Timestamp(x["start"])).days
+                if not 340 <= dur <= 390:
+                    continue
+            rows.append((x["end"], x["filed"], x["val"]))
     if not rows:
         return None
     df = pd.DataFrame(rows, columns=["end", "filed", "val"]).sort_values(["end", "filed"]).drop_duplicates("end", keep="first")
@@ -246,11 +248,11 @@ def annual(ticker, tag):
     return df
 
 
-def ey_panel(close, dating):
+def roa_panel(close, dating):
     out = pd.DataFrame(np.nan, index=close.index, columns=close.columns)
     lags = []
     for t in close.columns:
-        ni, sh = annual(t, "NetIncomeLoss"), annual(t, "WeightedAverageNumberOfDilutedSharesOutstanding")
+        ni, sh = annual(t, "NetIncomeLoss"), annual(t, "Assets")
         if ni is None or sh is None:
             continue
         m = ni.merge(sh, on="end", suffixes=("_ni", "_sh"))
@@ -267,29 +269,29 @@ def ey_panel(close, dating):
                 ser.iloc[p_] = ni_v
                 ser2.iloc[p_] = sh_v
         ni_f, sh_f = ser.ffill(limit=550), ser2.ffill(limit=550)
-        out[t] = ni_f / (sh_f * close[t])
+        out[t] = ni_f / sh_f
     return out, (float(np.median(lags)) if lags else None)
 
 
 fund = {}
-ey_pe, lag_med = ey_panel(close0, "period_end")
-ey_fi, _ = ey_panel(close0, "filed")
-cov_fund = {"median_filed_minus_period_end_days": lag_med, "names_with_factor": int(ey_fi.notna().any().sum()),
-            "share_of_name_days": float(ey_fi.notna().mean().mean())}
+roa_pe, lag_med = roa_panel(close0, "period_end")
+roa_fi, _ = roa_panel(close0, "filed")
+cov_fund = {"median_filed_minus_period_end_days": lag_med, "names_with_factor": int(roa_fi.notna().any().sum()),
+            "share_of_name_days": float(roa_fi.notna().mean().mean())}
 MASK["m"] = None
 sm0 = {t: s for t, s in sect.items() if t in close0.columns}
-ey_sig = {}
-for k, v in {"pe": ey_pe, "fi": ey_fi}.items():
-    ey_sig[k] = R.sector_neutralize(_win(v), sm0)
+roa_sig = {}
+for k, v in {"pe": roa_pe, "fi": roa_fi}.items():
+    roa_sig[k] = R.sector_neutralize(_win(v), sm0)
 for k in ("pe", "fi"):
-    ic = information_coefficient(ey_sig[k], b0["fwd"])
-    fund[f"B_ey_standalone_{k}"] = {"port": P.build_portfolio(ey_sig[k], b0["returns"]), "ic": ic.reindex(dates)}
+    ic = information_coefficient(roa_sig[k], b0["fwd"])
+    fund[f"B_roa_standalone_{k}"] = {"port": P.build_portfolio(roa_sig[k], b0["returns"]), "ic": ic.reindex(dates)}
     sg = dict(b0["signals"])
-    sg["Earnings Yield"] = ey_sig[k]
+    sg["ROA"] = roa_sig[k]
     ic6 = dict(b0["ic"])
-    ic6["Earnings Yield"] = ic
+    ic6["ROA"] = ic
     fund[f"B_six_signal_purge5_{k}"] = scenario(b0, combine_ic(sg, ic6, "trailing", lag=5))
-resB, deltasB = table(fund, [("B_ey_standalone_pe", "B_ey_standalone_fi"), ("B_six_signal_purge5_pe", "B_six_signal_purge5_fi")])
+resB, deltasB = table(fund, [("B_roa_standalone_pe", "B_roa_standalone_fi"), ("B_six_signal_purge5_pe", "B_six_signal_purge5_fi")])
 
 metrics = {"scenarios": res, "deltas": deltas, "reproduction": repro, "coverage": cov, "sensitivity_missing_names": sens,
            "fundamentals": {"scenarios": resB, "deltas": deltasB, "coverage": cov_fund},
