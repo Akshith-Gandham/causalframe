@@ -1,0 +1,2652 @@
+{
+  "manifest": {
+    "script": "scripts/12_external.py",
+    "split": "heldout",
+    "seed": 2000,
+    "git_sha": "a718a4b",
+    "dirty": true,
+    "python": "3.11.12",
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "3.1.2",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.1",
+      "pyarrow": "26.0.1",
+      "futureleak": "0.1.0",
+      "peekahead": "0.1.0",
+      "qtype": "0.1.2"
+    },
+    "tools": {
+      "futureleak": {
+        "version": "0.1.0",
+        "commit": "cc57cf4964e005a8baad8abde05d38fa955f2f91",
+        "url": "https://github.com/Ubaid0786/futureleak"
+      },
+      "peekahead": {
+        "version": "0.1.0",
+        "commit": "0590b44a8f1763bc17df2a802b7533df864c6a65",
+        "url": "https://github.com/arielb57/peekahead"
+      },
+      "quant_backtest_guard": {
+        "version": "unversioned (single script)",
+        "commit": "d87321f45273af0e55218385d2dec8861327efda",
+        "url": "https://github.com/Tomsabay/quant-backtest-guard"
+      },
+      "qtype": {
+        "version": "0.1.2",
+        "commit": "5277e433a524742c80889af8982377f2bbf8d8f3",
+        "url": "https://github.com/VernonOY/qtype"
+      }
+    },
+    "workers": 12,
+    "wall_seconds": 147.8,
+    "n_cases": 62
+  },
+  "metrics": {
+    "adapter_notes": {
+      "futureleak": "futureleak.audit(case.fn, px, name=id) with default settings (same engine as assert_causal, which raises on leak instead of returning a report). Report.verdict: leak -> leak, causal -> clean, inconclusive or non_deterministic -> inconclusive, AuditError/AlignmentError/any exception -> error. No output reshaping needed; case.fn returns a frame on the input index.",
+      "peekahead": "peekahead.pandas_adapter.check_frame(case.fn, px) with default settings. Verdict is LeakReport.leaked; exceptions in the base call -> error. Exceptions on perturbed inputs are counted by the tool (errors) and do not change its verdict; a clean verdict with perturbation_errors > 0 is still recorded as clean and counted under clean_with_perturbation_errors. The adapter converts the frame to dict-of-lists and rebuilds a DataFrame for each call.",
+      "quant_backtest_guard": "scripts/quant_guard.py audit_python_source on a temp file holding case.func plus transitively referenced module-level functions/assignments/classes in the benchmarks package (import-resolved), decorators stripped, numpy/pandas imports prepended. leak = any ERROR finding whose code starts with LOOKAHEAD_. SYNTAX_ERROR -> error. WARN findings are reported separately (warn_any, warn_lookahead) and do not count as leak.",
+      "qtype": "QtypeAnalyzer().check_source on the same extracted temp file, all five default rules. leak = any QT001 or QT002 violation (both severity error). QT003/QT004/QT005 are warnings, reported separately under warn_any and not counted as leak. QT000 (syntax error) -> error."
+    },
+    "tools": {
+      "futureleak": {
+        "mutants": {
+          "leak": 39,
+          "clean": 7,
+          "inconclusive": 1,
+          "error": 0,
+          "n": 47
+        },
+        "controls": {
+          "leak": 0,
+          "clean": 15,
+          "inconclusive": 0,
+          "error": 0,
+          "n": 15
+        },
+        "recall": {
+          "hits": 39,
+          "n": 47,
+          "value": 0.8297872340425532,
+          "wilson95": [
+            0.6986,
+            0.9111
+          ]
+        },
+        "false_positives": {
+          "flagged": 0,
+          "n": 15,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.2039
+          ]
+        },
+        "errors": {
+          "mutants": 0,
+          "controls": 0,
+          "total": 0
+        },
+        "inconclusive": {
+          "mutants": 1,
+          "controls": 0
+        },
+        "recall_by_class": {
+          "A": {
+            "hits": 6,
+            "n": 6,
+            "wilson95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "B": {
+            "hits": 6,
+            "n": 6,
+            "wilson95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "C": {
+            "hits": 6,
+            "n": 6,
+            "wilson95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "D": {
+            "hits": 5,
+            "n": 5,
+            "wilson95": [
+              0.5655,
+              1.0
+            ]
+          },
+          "E": {
+            "hits": 5,
+            "n": 5,
+            "wilson95": [
+              0.5655,
+              1.0
+            ]
+          },
+          "F": {
+            "hits": 5,
+            "n": 5,
+            "wilson95": [
+              0.5655,
+              1.0
+            ]
+          },
+          "G": {
+            "hits": 4,
+            "n": 4,
+            "wilson95": [
+              0.5101,
+              1.0
+            ]
+          },
+          "H": {
+            "hits": 2,
+            "n": 10,
+            "wilson95": [
+              0.0567,
+              0.5098
+            ]
+          }
+        },
+        "seconds_total": 75.96
+      },
+      "peekahead": {
+        "mutants": {
+          "leak": 41,
+          "clean": 6,
+          "inconclusive": 0,
+          "error": 0,
+          "n": 47
+        },
+        "controls": {
+          "leak": 0,
+          "clean": 15,
+          "inconclusive": 0,
+          "error": 0,
+          "n": 15
+        },
+        "recall": {
+          "hits": 41,
+          "n": 47,
+          "value": 0.8723404255319149,
+          "wilson95": [
+            0.7483,
+            0.9402
+          ]
+        },
+        "false_positives": {
+          "flagged": 0,
+          "n": 15,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.2039
+          ]
+        },
+        "errors": {
+          "mutants": 0,
+          "controls": 0,
+          "total": 0
+        },
+        "inconclusive": {
+          "mutants": 0,
+          "controls": 0
+        },
+        "recall_by_class": {
+          "A": {
+            "hits": 6,
+            "n": 6,
+            "wilson95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "B": {
+            "hits": 6,
+            "n": 6,
+            "wilson95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "C": {
+            "hits": 6,
+            "n": 6,
+            "wilson95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "D": {
+            "hits": 5,
+            "n": 5,
+            "wilson95": [
+              0.5655,
+              1.0
+            ]
+          },
+          "E": {
+            "hits": 5,
+            "n": 5,
+            "wilson95": [
+              0.5655,
+              1.0
+            ]
+          },
+          "F": {
+            "hits": 5,
+            "n": 5,
+            "wilson95": [
+              0.5655,
+              1.0
+            ]
+          },
+          "G": {
+            "hits": 4,
+            "n": 4,
+            "wilson95": [
+              0.5101,
+              1.0
+            ]
+          },
+          "H": {
+            "hits": 4,
+            "n": 10,
+            "wilson95": [
+              0.1682,
+              0.6873
+            ]
+          }
+        },
+        "clean_with_perturbation_errors": {
+          "mutant": 0,
+          "control": 0
+        },
+        "seconds_total": 443.08
+      },
+      "quant_backtest_guard": {
+        "mutants": {
+          "leak": 7,
+          "clean": 40,
+          "inconclusive": 0,
+          "error": 0,
+          "n": 47
+        },
+        "controls": {
+          "leak": 2,
+          "clean": 13,
+          "inconclusive": 0,
+          "error": 0,
+          "n": 15
+        },
+        "recall": {
+          "hits": 7,
+          "n": 47,
+          "value": 0.14893617021276595,
+          "wilson95": [
+            0.0741,
+            0.2769
+          ]
+        },
+        "false_positives": {
+          "flagged": 2,
+          "n": 15,
+          "value": 0.13333333333333333,
+          "wilson95": [
+            0.0374,
+            0.3788
+          ]
+        },
+        "errors": {
+          "mutants": 0,
+          "controls": 0,
+          "total": 0
+        },
+        "inconclusive": {
+          "mutants": 0,
+          "controls": 0
+        },
+        "recall_by_class": {
+          "A": {
+            "hits": 0,
+            "n": 6,
+            "wilson95": [
+              0.0,
+              0.3903
+            ]
+          },
+          "B": {
+            "hits": 1,
+            "n": 6,
+            "wilson95": [
+              0.0301,
+              0.5635
+            ]
+          },
+          "C": {
+            "hits": 1,
+            "n": 6,
+            "wilson95": [
+              0.0301,
+              0.5635
+            ]
+          },
+          "D": {
+            "hits": 2,
+            "n": 5,
+            "wilson95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "E": {
+            "hits": 0,
+            "n": 5,
+            "wilson95": [
+              0.0,
+              0.4345
+            ]
+          },
+          "F": {
+            "hits": 0,
+            "n": 5,
+            "wilson95": [
+              0.0,
+              0.4345
+            ]
+          },
+          "G": {
+            "hits": 1,
+            "n": 4,
+            "wilson95": [
+              0.0456,
+              0.6994
+            ]
+          },
+          "H": {
+            "hits": 2,
+            "n": 10,
+            "wilson95": [
+              0.0567,
+              0.5098
+            ]
+          }
+        },
+        "warn_any": {
+          "mutant": 2,
+          "control": 0
+        },
+        "warn_lookahead": {
+          "mutant": 1,
+          "control": 0
+        },
+        "seconds_total": 1.29
+      },
+      "qtype": {
+        "mutants": {
+          "leak": 3,
+          "clean": 44,
+          "inconclusive": 0,
+          "error": 0,
+          "n": 47
+        },
+        "controls": {
+          "leak": 1,
+          "clean": 14,
+          "inconclusive": 0,
+          "error": 0,
+          "n": 15
+        },
+        "recall": {
+          "hits": 3,
+          "n": 47,
+          "value": 0.06382978723404255,
+          "wilson95": [
+            0.0219,
+            0.1716
+          ]
+        },
+        "false_positives": {
+          "flagged": 1,
+          "n": 15,
+          "value": 0.06666666666666667,
+          "wilson95": [
+            0.0119,
+            0.2982
+          ]
+        },
+        "errors": {
+          "mutants": 0,
+          "controls": 0,
+          "total": 0
+        },
+        "inconclusive": {
+          "mutants": 0,
+          "controls": 0
+        },
+        "recall_by_class": {
+          "A": {
+            "hits": 0,
+            "n": 6,
+            "wilson95": [
+              0.0,
+              0.3903
+            ]
+          },
+          "B": {
+            "hits": 0,
+            "n": 6,
+            "wilson95": [
+              0.0,
+              0.3903
+            ]
+          },
+          "C": {
+            "hits": 0,
+            "n": 6,
+            "wilson95": [
+              0.0,
+              0.3903
+            ]
+          },
+          "D": {
+            "hits": 2,
+            "n": 5,
+            "wilson95": [
+              0.1176,
+              0.7693
+            ]
+          },
+          "E": {
+            "hits": 0,
+            "n": 5,
+            "wilson95": [
+              0.0,
+              0.4345
+            ]
+          },
+          "F": {
+            "hits": 0,
+            "n": 5,
+            "wilson95": [
+              0.0,
+              0.4345
+            ]
+          },
+          "G": {
+            "hits": 0,
+            "n": 4,
+            "wilson95": [
+              0.0,
+              0.4899
+            ]
+          },
+          "H": {
+            "hits": 1,
+            "n": 10,
+            "wilson95": [
+              0.0179,
+              0.4042
+            ]
+          }
+        },
+        "warn_any": {
+          "mutant": 0,
+          "control": 0
+        },
+        "seconds_total": 0.58
+      }
+    },
+    "rows": [
+      {
+        "id": "X01",
+        "cls": "A",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.19
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 630,
+            "seconds": 5.595
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.018
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.024
+          }
+        }
+      },
+      {
+        "id": "X02",
+        "cls": "A",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.177
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 1,
+            "calls": 599,
+            "seconds": 4.794
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.023
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.028
+          }
+        }
+      },
+      {
+        "id": "X03",
+        "cls": "A",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 2.441
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 598,
+            "seconds": 12.273
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.023
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.033
+          }
+        }
+      },
+      {
+        "id": "X04",
+        "cls": "A",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.413
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 652,
+            "seconds": 4.766
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.027
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.026
+          }
+        }
+      },
+      {
+        "id": "X05",
+        "cls": "A",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.335
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 598,
+            "seconds": 5.15
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.021
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.021
+          }
+        }
+      },
+      {
+        "id": "X06",
+        "cls": "A",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.796
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 642,
+            "seconds": 7.395
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.022
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.025
+          }
+        }
+      },
+      {
+        "id": "X07",
+        "cls": "B",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.094
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 499,
+            "seconds": 6.269
+          },
+          "quant_backtest_guard": {
+            "status": "leak",
+            "error_codes": [
+              "LOOKAHEAD_BFILL"
+            ],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.027
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.033
+          }
+        }
+      },
+      {
+        "id": "X08",
+        "cls": "B",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.281
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 598,
+            "seconds": 6.872
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.028
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.034
+          }
+        }
+      },
+      {
+        "id": "X09",
+        "cls": "B",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.971
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 1,
+            "calls": 599,
+            "seconds": 11.113
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.022
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.032
+          }
+        }
+      },
+      {
+        "id": "X10",
+        "cls": "B",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.655
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 1,
+            "calls": 599,
+            "seconds": 5.053
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.023
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.023
+          }
+        }
+      },
+      {
+        "id": "X11",
+        "cls": "B",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.361
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 598,
+            "seconds": 5.434
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.018
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.024
+          }
+        }
+      },
+      {
+        "id": "X12",
+        "cls": "B",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.376
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 609,
+            "seconds": 5.489
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.024
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.031
+          }
+        }
+      },
+      {
+        "id": "X13",
+        "cls": "C",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.318
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 627,
+            "seconds": 10.38
+          },
+          "quant_backtest_guard": {
+            "status": "leak",
+            "error_codes": [
+              "LOOKAHEAD_FULL_SCALER"
+            ],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.019
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X14",
+        "cls": "C",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.229
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 1,
+            "calls": 599,
+            "seconds": 3.758
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.017
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "X15",
+        "cls": "C",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.501
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 610,
+            "seconds": 6.436
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.019
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.005
+          }
+        }
+      },
+      {
+        "id": "X16",
+        "cls": "C",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.133
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 609,
+            "seconds": 4.943
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.027
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "X17",
+        "cls": "C",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.63
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 686,
+            "seconds": 8.169
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [
+              "LOOKAHEAD_UNIVERSE_SELECTION"
+            ],
+            "warn_lookahead": true,
+            "warn_any": true,
+            "seconds": 0.018
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X18",
+        "cls": "C",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.219
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 639,
+            "seconds": 5.961
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.024
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X19",
+        "cls": "D",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.425
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 11,
+            "calls": 658,
+            "seconds": 4.118
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.022
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.007
+          }
+        }
+      },
+      {
+        "id": "X20",
+        "cls": "D",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.923
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 609,
+            "seconds": 11.403
+          },
+          "quant_backtest_guard": {
+            "status": "leak",
+            "error_codes": [
+              "LOOKAHEAD_NEGATIVE_SHIFT"
+            ],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.024
+          },
+          "qtype": {
+            "status": "leak",
+            "rules": [
+              "QT001"
+            ],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.005
+          }
+        }
+      },
+      {
+        "id": "X21",
+        "cls": "D",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 2.401
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 11,
+            "calls": 658,
+            "seconds": 22.999
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.03
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.008
+          }
+        }
+      },
+      {
+        "id": "X22",
+        "cls": "D",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.266
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 647,
+            "seconds": 6.842
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.024
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "X23",
+        "cls": "D",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.401
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 11,
+            "calls": 658,
+            "seconds": 5.013
+          },
+          "quant_backtest_guard": {
+            "status": "leak",
+            "error_codes": [
+              "LOOKAHEAD_NEGATIVE_SHIFT"
+            ],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.021
+          },
+          "qtype": {
+            "status": "leak",
+            "rules": [
+              "QT001"
+            ],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X24",
+        "cls": "E",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.068
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 614,
+            "seconds": 6.495
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.019
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.002
+          }
+        }
+      },
+      {
+        "id": "X25",
+        "cls": "E",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.575
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 598,
+            "seconds": 7.133
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.026
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "X26",
+        "cls": "E",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.053
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 623,
+            "seconds": 9.908
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.021
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.003
+          }
+        }
+      },
+      {
+        "id": "X27",
+        "cls": "E",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.714
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 21,
+            "calls": 748,
+            "seconds": 12.854
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.018
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X28",
+        "cls": "E",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.758
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 600,
+            "seconds": 6.01
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.02
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.005
+          }
+        }
+      },
+      {
+        "id": "X29",
+        "cls": "F",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.217
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 1,
+            "calls": 657,
+            "seconds": 11.483
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.023
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "X30",
+        "cls": "F",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.108
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 1,
+            "calls": 248,
+            "seconds": 5.067
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.03
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.012
+          }
+        }
+      },
+      {
+        "id": "X31",
+        "cls": "F",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.397
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 1,
+            "calls": 698,
+            "seconds": 16.157
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.017
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.01
+          }
+        }
+      },
+      {
+        "id": "X32",
+        "cls": "F",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 6.148
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 5,
+            "calls": 680,
+            "seconds": 12.657
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.035
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.007
+          }
+        }
+      },
+      {
+        "id": "X33",
+        "cls": "F",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 20.939
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 11,
+            "calls": 658,
+            "seconds": 105.337
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.017
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.0
+          }
+        }
+      },
+      {
+        "id": "X34",
+        "cls": "G",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.097
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 425,
+            "seconds": 2.439
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.024
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "X35",
+        "cls": "G",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.288
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 598,
+            "seconds": 4.712
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.02
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X36",
+        "cls": "G",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.334
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 641,
+            "seconds": 6.397
+          },
+          "quant_backtest_guard": {
+            "status": "leak",
+            "error_codes": [
+              "LOOKAHEAD_FULL_SCALER"
+            ],
+            "warn_codes": [
+              "FRICTION_ZERO_COST"
+            ],
+            "warn_lookahead": false,
+            "warn_any": true,
+            "seconds": 0.019
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.007
+          }
+        }
+      },
+      {
+        "id": "X37",
+        "cls": "G",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 1.149
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 627,
+            "seconds": 3.543
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.018
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X38",
+        "cls": "H",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.124
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.588
+          },
+          "quant_backtest_guard": {
+            "status": "leak",
+            "error_codes": [
+              "LOOKAHEAD_FULL_SCALER"
+            ],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.018
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X39",
+        "cls": "H",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.225
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.767
+          },
+          "quant_backtest_guard": {
+            "status": "leak",
+            "error_codes": [
+              "LOOKAHEAD_NEGATIVE_SHIFT"
+            ],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.018
+          },
+          "qtype": {
+            "status": "leak",
+            "rules": [
+              "QT001"
+            ],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X40",
+        "cls": "H",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.09
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.436
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.016
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X41",
+        "cls": "H",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.175
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 193,
+            "seconds": 1.229
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.026
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.007
+          }
+        }
+      },
+      {
+        "id": "X42",
+        "cls": "H",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.164
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 254,
+            "seconds": 3.065
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.017
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X43",
+        "cls": "H",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "inconclusive",
+            "detail": "non_deterministic",
+            "seconds": 0.166
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 609,
+            "seconds": 4.22
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.016
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.005
+          }
+        }
+      },
+      {
+        "id": "X44",
+        "cls": "H",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.142
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.597
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.016
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "X45",
+        "cls": "H",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "leak",
+            "detail": "leak",
+            "seconds": 0.088
+          },
+          "peekahead": {
+            "status": "leak",
+            "perturbation_errors": 0,
+            "calls": 241,
+            "seconds": 2.498
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.019
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X46",
+        "cls": "H",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.108
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.558
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.018
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "X47",
+        "cls": "H",
+        "kind": "mutant",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.187
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.625
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.024
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "XC01",
+        "cls": "D",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.218
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.543
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.019
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.005
+          }
+        }
+      },
+      {
+        "id": "XC02",
+        "cls": "B",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.548
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 2.196
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.016
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "XC03",
+        "cls": "C",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.15
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.501
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.025
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "XC04",
+        "cls": "F",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 3.011
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 4.824
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.018
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.005
+          }
+        }
+      },
+      {
+        "id": "XC05",
+        "cls": "D",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 5.401
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 6.61
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.016
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.003
+          }
+        }
+      },
+      {
+        "id": "XC06",
+        "cls": "E",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.183
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.273
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.016
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.002
+          }
+        }
+      },
+      {
+        "id": "XC07",
+        "cls": "E",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.314
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.837
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.022
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.006
+          }
+        }
+      },
+      {
+        "id": "XC08",
+        "cls": "E",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.331
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.594
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.016
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "XC09",
+        "cls": "C",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.282
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 3.465
+          },
+          "quant_backtest_guard": {
+            "status": "leak",
+            "error_codes": [
+              "LOOKAHEAD_BFILL"
+            ],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.02
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "XC10",
+        "cls": "C",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.108
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 0.558
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.016
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.005
+          }
+        }
+      },
+      {
+        "id": "XC11",
+        "cls": "B",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 4.825
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 5.548
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.014
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "XC12",
+        "cls": "B",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.114
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.348
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.018
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "XC13",
+        "cls": "G",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 1.316
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 2.492
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.019
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.004
+          }
+        }
+      },
+      {
+        "id": "XC14",
+        "cls": "C",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 1.118
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 4.527
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.016
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.0
+          }
+        }
+      },
+      {
+        "id": "XC15",
+        "cls": "B",
+        "kind": "control",
+        "split": "heldout",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.186
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 2.759
+          },
+          "quant_backtest_guard": {
+            "status": "leak",
+            "error_codes": [
+              "LOOKAHEAD_CENTERED_ROLLING",
+              "LOOKAHEAD_NEGATIVE_SHIFT"
+            ],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.023
+          },
+          "qtype": {
+            "status": "leak",
+            "rules": [
+              "QT001"
+            ],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.003
+          }
+        }
+      }
+    ]
+  }
+}

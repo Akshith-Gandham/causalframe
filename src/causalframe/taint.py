@@ -91,6 +91,7 @@ class CausalFrame:
     def __init__(self, v: Any, t: Any) -> None:
         self.v = v
         self.t = t
+        self.sel: float = NEG
         if _Ctx.trace:
             self._check()
 
@@ -179,10 +180,14 @@ class CausalFrame:
 
     @property
     def index(self) -> pd.Index:
+        if self.sel > NEG:
+            raise TaintGap("labels of a selection made by tainted values would drop taint")
         return self.v.index  # type: ignore[no-any-return]
 
     @property
     def columns(self) -> pd.Index:
+        if self.sel > NEG:
+            raise TaintGap("labels of a selection made by tainted values would drop taint")
         return self.v.columns  # type: ignore[no-any-return]
 
     @property
@@ -205,7 +210,9 @@ class CausalFrame:
             return _wrap(self.v[key], self.t[key])
         kv, kt = _parts(key)
         if isinstance(key, CausalFrame):
-            return _wrap(self.v[kv], _tmax(self.t[kv], kt.max() if hasattr(kt, "max") else kt))
+            out = _wrap(self.v[kv], _tmax(self.t[kv], kt.max() if hasattr(kt, "max") else kt))
+            out.sel = float(np.max(kt.to_numpy())) if hasattr(kt, "to_numpy") else float(kt)
+            return out
         return _wrap(self.v[kv], self.t[kv])
 
     def _same(self, name: str, *a: Any, **k: Any) -> CausalFrame:
@@ -222,6 +229,22 @@ class CausalFrame:
 
     def pct_change(self, periods: int = 1, **k: Any) -> CausalFrame:
         return _wrap(self.v.pct_change(periods, **k), _tmax(self.t, self.t.shift(periods).fillna(NEG)))
+
+    def _method_bin(self, name: str, other: Any, **k: Any) -> CausalFrame:
+        ov, ot = _parts(other)
+        return _wrap(getattr(self.v, name)(ov, **k), _tmax(self.t, ot))
+
+    def add(self, other: Any, **k: Any) -> CausalFrame:
+        return self._method_bin("add", other, **k)
+
+    def sub(self, other: Any, **k: Any) -> CausalFrame:
+        return self._method_bin("sub", other, **k)
+
+    def mul(self, other: Any, **k: Any) -> CausalFrame:
+        return self._method_bin("mul", other, **k)
+
+    def div(self, other: Any, **k: Any) -> CausalFrame:
+        return self._method_bin("div", other, **k)
 
     def abs(self) -> CausalFrame:
         return self._same("abs")

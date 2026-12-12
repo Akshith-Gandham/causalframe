@@ -50,3 +50,17 @@ def test_causal_array_roll_and_cumsum() -> None:
     assert (np.cumsum(a).tau <= np.arange(6)).all()
     with pytest.raises(taint.TaintGap):
         np.sort(a)
+
+
+def test_label_laundering_through_selection_is_a_gap() -> None:
+    def f(d: pd.DataFrame) -> pd.DataFrame:
+        miss = d.isna().sum()
+        keep = miss[miss <= miss.median()].index
+        return d[keep]
+
+    assert taint.audit(f, panel(0)).status == "gap"
+
+
+def test_method_arithmetic_with_series() -> None:
+    assert taint.audit(lambda d: d.sub(d.mean(), axis=1), panel(0)).status == "leak"
+    assert taint.audit(lambda d: d.sub(d.shift(1)), panel(0)).status == "clean"

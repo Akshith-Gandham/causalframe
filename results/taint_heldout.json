@@ -1,0 +1,722 @@
+{
+ "manifest": {
+  "git_sha": "a718a4b",
+  "dirty": false,
+  "config": {
+   "split": "heldout"
+  },
+  "data_sha256": {},
+  "seeds": [
+   2000
+  ],
+  "python": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 2.6
+ },
+ "metrics": {
+  "n_mut": 47,
+  "hits": 3,
+  "recall": 0.06382978723404255,
+  "recall_ci": [
+   0.02194538503450713,
+   0.17162614296341508
+  ],
+  "gap_mut": 43,
+  "clean_mut": 1,
+  "n_ctl": 15,
+  "fp": 0,
+  "gap_ctl": 13,
+  "clean_ctl": 2,
+  "silent_miss_mut": 1,
+  "by_class": {
+   "A": {
+    "hits": 0,
+    "gap": 6,
+    "n": 6
+   },
+   "B": {
+    "hits": 1,
+    "gap": 5,
+    "n": 6
+   },
+   "C": {
+    "hits": 0,
+    "gap": 6,
+    "n": 6
+   },
+   "D": {
+    "hits": 1,
+    "gap": 4,
+    "n": 5
+   },
+   "E": {
+    "hits": 0,
+    "gap": 5,
+    "n": 5
+   },
+   "F": {
+    "hits": 0,
+    "gap": 5,
+    "n": 5
+   },
+   "G": {
+    "hits": 0,
+    "gap": 3,
+    "n": 4
+   },
+   "H": {
+    "hits": 1,
+    "gap": 9,
+    "n": 10
+   }
+  },
+  "gap_reasons": [
+   [
+    "no taint rule for .to_numpy",
+    22
+   ],
+   [
+    "no taint rule for ._typ",
+    11
+   ],
+   [
+    "no taint rule for .resample",
+    5
+   ],
+   [
+    "no taint rule for .groupby",
+    4
+   ],
+   [
+    "no taint rule for .apply",
+    3
+   ],
+   [
+    "TypeError: CausalFrame.bfill() got an unexpected keyword arg",
+    2
+   ],
+   [
+    "converting to a plain array drops taint; use .numpy()",
+    2
+   ],
+   [
+    "no taint rule for .reset_index",
+    1
+   ],
+   [
+    "no taint rule for .reindex",
+    1
+   ],
+   [
+    "no taint rule for .all",
+    1
+   ],
+   [
+    "TypeError: mean() got an unexpected keyword argument 'ddof'",
+    1
+   ],
+   [
+    "no taint rule for .nlargest",
+    1
+   ],
+   [
+    "no taint rule for .mul",
+    1
+   ],
+   [
+    "TypeError: object of type 'numpy.bool' has no len()",
+    1
+   ]
+  ],
+  "cases": [
+   {
+    "id": "X01",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0023086000001057982
+   },
+   {
+    "id": "X02",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0006311000033747405
+   },
+   {
+    "id": "X03",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .reset_index",
+    "lead": null,
+    "seconds": 6.569999095518142e-05
+   },
+   {
+    "id": "X04",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0005652000108966604
+   },
+   {
+    "id": "X05",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .reindex",
+    "lead": null,
+    "seconds": 0.0005588000058196485
+   },
+   {
+    "id": "X06",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 5.980000423733145e-05
+   },
+   {
+    "id": "X07",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "TypeError: CausalFrame.bfill() got an unexpected keyword argument 'limit'",
+    "lead": null,
+    "seconds": 4.569999873638153e-05
+   },
+   {
+    "id": "X08",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .apply",
+    "lead": null,
+    "seconds": 9.729999874252826e-05
+   },
+   {
+    "id": "X09",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.00025209999876096845
+   },
+   {
+    "id": "X10",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0008900999964680523
+   },
+   {
+    "id": "X11",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0009172999998554587
+   },
+   {
+    "id": "X12",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 498.0,
+    "seconds": 0.00221869999950286
+   },
+   {
+    "id": "X13",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0020426000119186938
+   },
+   {
+    "id": "X14",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0009108999947784469
+   },
+   {
+    "id": "X15",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0005483999993884936
+   },
+   {
+    "id": "X16",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .all",
+    "lead": null,
+    "seconds": 0.0010692000068956986
+   },
+   {
+    "id": "X17",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .apply",
+    "lead": null,
+    "seconds": 0.001202899991767481
+   },
+   {
+    "id": "X18",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "TypeError: mean() got an unexpected keyword argument 'ddof'",
+    "lead": null,
+    "seconds": 0.0013512000004993752
+   },
+   {
+    "id": "X19",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "converting to a plain array drops taint; use .numpy()",
+    "lead": null,
+    "seconds": 0.0022195000055944547
+   },
+   {
+    "id": "X20",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0012403000000631437
+   },
+   {
+    "id": "X21",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0035268999927211553
+   },
+   {
+    "id": "X22",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 5.0,
+    "seconds": 0.002075399999739602
+   },
+   {
+    "id": "X23",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "converting to a plain array drops taint; use .numpy()",
+    "lead": null,
+    "seconds": 0.001269600004889071
+   },
+   {
+    "id": "X24",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .groupby",
+    "lead": null,
+    "seconds": 0.0004532000020844862
+   },
+   {
+    "id": "X25",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 5.679999594576657e-05
+   },
+   {
+    "id": "X26",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 0.000821099994936958
+   },
+   {
+    "id": "X27",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 0.0005416999920271337
+   },
+   {
+    "id": "X28",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .groupby",
+    "lead": null,
+    "seconds": 0.00042719999328255653
+   },
+   {
+    "id": "X29",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0032521000102860853
+   },
+   {
+    "id": "X30",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0031279999966500327
+   },
+   {
+    "id": "X31",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.003145900001982227
+   },
+   {
+    "id": "X32",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0058680999936768785
+   },
+   {
+    "id": "X33",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0038573999918298796
+   },
+   {
+    "id": "X34",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "clean",
+    "gap": null,
+    "lead": null,
+    "seconds": 0.0021539999870583415
+   },
+   {
+    "id": "X35",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .apply",
+    "lead": null,
+    "seconds": 0.00047369999811053276
+   },
+   {
+    "id": "X36",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .nlargest",
+    "lead": null,
+    "seconds": 0.001110299999709241
+   },
+   {
+    "id": "X37",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .groupby",
+    "lead": null,
+    "seconds": 0.0005411000020103529
+   },
+   {
+    "id": "X38",
+    "cls": "H",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 498.0,
+    "seconds": 0.0014045999996596947
+   },
+   {
+    "id": "X39",
+    "cls": "H",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0009253999887732789
+   },
+   {
+    "id": "X40",
+    "cls": "H",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0003411000070627779
+   },
+   {
+    "id": "X41",
+    "cls": "H",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0008518999966327101
+   },
+   {
+    "id": "X42",
+    "cls": "H",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0005410000012489036
+   },
+   {
+    "id": "X43",
+    "cls": "H",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0008323999936692417
+   },
+   {
+    "id": "X44",
+    "cls": "H",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0012414999946486205
+   },
+   {
+    "id": "X45",
+    "cls": "H",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .mul",
+    "lead": null,
+    "seconds": 0.000935200005187653
+   },
+   {
+    "id": "X46",
+    "cls": "H",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0015891000075498596
+   },
+   {
+    "id": "X47",
+    "cls": "H",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "TypeError: object of type 'numpy.bool' has no len()",
+    "lead": null,
+    "seconds": 0.0001801999896997586
+   },
+   {
+    "id": "XC01",
+    "cls": "D",
+    "kind": "control",
+    "status": "clean",
+    "gap": null,
+    "lead": null,
+    "seconds": 0.001975699997274205
+   },
+   {
+    "id": "XC02",
+    "cls": "B",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 5.740000051446259e-05
+   },
+   {
+    "id": "XC03",
+    "cls": "C",
+    "kind": "control",
+    "status": "clean",
+    "gap": null,
+    "lead": null,
+    "seconds": 0.0017888000002130866
+   },
+   {
+    "id": "XC04",
+    "cls": "F",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.003074599997489713
+   },
+   {
+    "id": "XC05",
+    "cls": "D",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0030846000008750707
+   },
+   {
+    "id": "XC06",
+    "cls": "E",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .groupby",
+    "lead": null,
+    "seconds": 0.0004964999970979989
+   },
+   {
+    "id": "XC07",
+    "cls": "E",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 5.3800002206116915e-05
+   },
+   {
+    "id": "XC08",
+    "cls": "E",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 0.0007880999910412356
+   },
+   {
+    "id": "XC09",
+    "cls": "C",
+    "kind": "control",
+    "status": "gap",
+    "gap": "TypeError: CausalFrame.bfill() got an unexpected keyword argument 'axis'",
+    "lead": null,
+    "seconds": 0.0003463000030023977
+   },
+   {
+    "id": "XC10",
+    "cls": "C",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0007953000022098422
+   },
+   {
+    "id": "XC11",
+    "cls": "B",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 5.1799986977130175e-05
+   },
+   {
+    "id": "XC12",
+    "cls": "B",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.000796499996795319
+   },
+   {
+    "id": "XC13",
+    "cls": "G",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0010686000023270026
+   },
+   {
+    "id": "XC14",
+    "cls": "C",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0008272999984910712
+   },
+   {
+    "id": "XC15",
+    "cls": "B",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0014110000047367066
+   }
+  ],
+  "overhead": {
+   "500x8": {
+    "shift": 4.628380371427897,
+    "pct_change": 3.2001933969207923,
+    "rolling_mean": 1.9580610001065237,
+    "rolling_std": 1.6830065696937548,
+    "expanding_mean": 2.0008770719404505,
+    "cumsum": 2.2439029237997685,
+    "arith": 3.890348448155788,
+    "rank_axis1": 2.0201885795078085,
+    "ffill": 16.866668542247126,
+    "zscore_expanding": 2.4984252612087943,
+    "ewm": 2.0413920500552987,
+    "median": 2.2439029237997685
+   },
+   "5000x50": {
+    "shift": 3.548041146280699,
+    "pct_change": 2.4576283079592294,
+    "rolling_mean": 1.8908022070215107,
+    "rolling_std": 1.641207348268471,
+    "expanding_mean": 2.0144061228214536,
+    "cumsum": 2.2439705388886253,
+    "arith": 2.806331931259182,
+    "rank_axis1": 1.256119337640673,
+    "ffill": 2.530398921244694,
+    "zscore_expanding": 2.0989635047955435,
+    "ewm": 2.379442841384352,
+    "median": 2.2439705388886253
+   }
+  }
+ }
+}
