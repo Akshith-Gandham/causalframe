@@ -1,0 +1,74 @@
+import csv
+import json
+
+rows = []
+
+
+def val(path, spec):
+    cur = json.load(open(path))["metrics"]
+    for k in spec.split("."):
+        cur = cur[k]
+    return cur
+
+
+def add(cid, text, path, spec, tol, cav="", ci=None):
+    v = val(path, spec)
+    lo, hi = ci if ci else ("", "")
+    rows.append({"claim_id": cid, "claim_text": text, "result_file": path, "json_path": spec, "expected_value": repr(float(v)),
+                 "tol": tol, "git_sha": "", "ci_low": lo, "ci_high": hi, "stochastic": "1" if ci else "0", "caveats": cav})
+
+
+T = "results/test_run1.json"
+CAV = "Test split, 50 author-written mutants, 15 author-written controls, single panel seed 1000, single K=8 cut draw"
+for d, nm in [("hybrid", "Pre-registered hybrid (static or canary or splitter)"), ("canary", "Canary"), ("static_ast", "Static AST"),
+              ("canary_splitter", "Canary plus splitter (post hoc)"), ("truncation", "Truncation ablation")]:
+    m = val(T, d)
+    add(f"b.{d}.hits", f"{nm}: mutants detected of 50", T, f"{d}.hits", 1e-9, CAV)
+    add(f"b.{d}.recall", f"{nm}: recall", T, f"{d}.recall", 1e-9, CAV, (m["recall_lo"], m["recall_hi"]))
+    add(f"b.{d}.fp", f"{nm}: controls flagged of 15", T, f"{d}.fp", 1e-9, CAV)
+for k in "ABCDEFG":
+    add(f"b.canary.class{k}", f"Canary hits in class {k}", T, f"canary.by_class.{k}.hits", 1e-9, CAV)
+    add(f"b.static.class{k}", f"Static AST hits in class {k}", T, f"static_ast.by_class.{k}.hits", 1e-9, CAV)
+add("b.canary.median_s", "Canary median audit seconds (16-worker pool)", T, "canary_latency.median_s", 0.05, "toy 500x8 panel")
+R = "results/robustness.json"
+RC = "Same test cases and panel, 30 audit seeds (random cuts); robustness analysis, not the headline run"
+add("r.canary.mean_recall", "Canary mean recall over 30 audit seeds", R, "canary.mean_recall", 1e-6, RC)
+add("r.canary.min_recall", "Canary worst-seed recall", R, "canary.min_recall", 1e-6, RC)
+add("r.canary.max_recall", "Canary best-seed recall", R, "canary.max_recall", 1e-6, RC)
+add("r.canary.classF", "Canary mean per-case hit rate, class F", R, "canary.by_class_mean_rate.F", 1e-6, RC)
+add("r.canary.fp", "Canary max false positives over seeds", R, "canary.max_fp", 1e-9, RC)
+add("r.trunc.fp", "Truncation mean false positives over seeds", R, "truncation.mean_fp", 1e-6, RC)
+add("r.static.strict", "Static hits excluding label-shift-only hits in D and F", R, "static_two_ways.excluding_label_shift_only_DF", 1e-9, RC)
+add("r.latency.median", "Canary median seconds, single process", R, "single_process_latency.median_s", 0.03, "toy 500x8 panel")
+A = "results/autopsy.json"
+AC = "IC-weighted alpha portfolio, 2015-2024, circular block bootstrap block=21 B=2000; survivorship rows are a partial reconstruction"
+S = val(A, "scenarios")
+for k, nm in [("A0_full_sample_ic", "full-sample IC weights"), ("A1_repo_shift1", "repo IC.shift(1)"), ("A2_purge5", "5-day purge"),
+              ("A3_pit_gate_published_names", "PIT gate on published names"), ("A4_pit_gate_plus_recovered", "PIT gate plus recovered names"),
+              ("A_ew_control", "equal-weight control")]:
+    add(f"a.{k}.sharpe", f"Sharpe, {nm}", A, f"scenarios.{k}.sharpe", 1e-6, AC, S[k]["sharpe_ci"])
+    add(f"a.{k}.maxdd", f"Max drawdown, {nm}", A, f"scenarios.{k}.maxdd", 1e-6, AC, S[k]["maxdd_ci"])
+    add(f"a.{k}.ic", f"Mean IC of combined alpha, {nm}", A, f"scenarios.{k}.ic", 1e-7, AC, S[k]["ic_ci"])
+for L in (2, 3, 4, 6, 8, 21):
+    add(f"a.lag{L}.sharpe", f"Sharpe with IC lag {L}", A, f"scenarios.A_lag{L}.sharpe", 1e-6, AC, S[f"A_lag{L}"]["sharpe_ci"])
+for d, nm in [("A0_full_sample_ic->A1_repo_shift1", "full-sample to shift(1)"), ("A1_repo_shift1->A2_purge5", "shift(1) to 5-day purge"),
+              ("A2_purge5->A3_pit_gate_published_names", "purge to PIT gate published names"),
+              ("A3_pit_gate_published_names->A4_pit_gate_plus_recovered", "adding recovered names"),
+              ("A0_full_sample_ic->A4_pit_gate_plus_recovered", "all layers")]:
+    D = val(A, "deltas")[d]
+    add(f"a.d.{d}.sharpe", f"Change in Sharpe, {nm}", A, f"deltas.{d}.sharpe", 1e-6, AC, D["sharpe_ci"])
+    add(f"a.d.{d}.maxdd", f"Change in max drawdown, {nm}", A, f"deltas.{d}.maxdd", 1e-6, AC, D["maxdd_ci"])
+add("a.repro.sharpe", "Repo IC-weighted Sharpe as reproduced (README: -0.23)", A, "reproduction.repo_port_sharpe", 1e-6)
+add("a.repro.maxdd", "Repo IC-weighted max drawdown as reproduced (README: -0.433)", A, "reproduction.repo_port_maxdd", 1e-6)
+add("a.cov.total", "Share of PIT member-days with a price", A, "coverage.coverage", 1e-6, "Wikipedia change log revision 1267185833 rewound from the 2025-01 list")
+add("a.cov.2015", "Share of PIT member-days with a price, 2015", A, "coverage.coverage_by_year.2015", 1e-6)
+add("a.cov.2024", "Share of PIT member-days with a price, 2024", A, "coverage.coverage_by_year.2024", 1e-6)
+add("a.fund.lag", "Median days from fiscal period end to 10-K filing", A, "fundamentals.coverage.median_filed_minus_period_end_days", 1e-9)
+FD = val(A, "fundamentals.deltas")
+for d, nm in [("B_roa_standalone_pe->B_roa_standalone_fi", "standalone ROA factor"), ("B_six_signal_purge5_pe->B_six_signal_purge5_fi", "six-signal portfolio")]:
+    add(f"a.fund.{d}.sharpe", f"Change in Sharpe, period-end dating to filing dating, {nm}", A, f"fundamentals.deltas.{d}.sharpe", 1e-6, "Added factor is annual ROA, not part of the audited strategy", FD[d]["sharpe_ci"])
+with open("CLAIMS.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, fieldnames=list(rows[0]))
+    w.writeheader()
+    w.writerows(rows)
+print(len(rows), "claims")
