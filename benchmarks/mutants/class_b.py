@@ -24,7 +24,7 @@ def b03(px):
 
 @case("B04", "B", "test")
 def b04(px):
-    return xrank(px / sma(px.bfill(), 20) - 1)
+    return xrank(sma(px.bfill(), 20) / px.ffill() - 1)
 
 
 @case("B05", "B", "test")
