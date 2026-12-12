@@ -25,7 +25,8 @@ Claim: the hybrid detector reaches recall >= 92% over the 50 test mutants (Wilso
 
 - Pass: both conditions hold.
 - Fail: report recall, false positives, per-class table and root cause for each miss. No tuning on test.
-- Note on power: a Wilson lower bound >= 84% at n=50 needs at least 47 of 50 detections.
+- Note on power: a Wilson lower bound >= 84% at n=50 needs at least 48 of 50 detections.
+- AMENDMENT 2026-12-12 (before any test run): the original note said 47 of 50. Wilson(47, 50) lower bound is 0.8378, which is below 0.84, so 48 of 50 is required.
 
 ## H1b: baselines (secondary, descriptive)
 
