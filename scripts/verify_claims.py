@@ -43,7 +43,7 @@ for r in rows:
         stochastic = r.get("stochastic", "") == "1"
         if ok and stochastic and not (r.get("ci_low") and r.get("ci_high")):
             ok, why = False, "stochastic claim without ci_low/ci_high"
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         ok, why = False, f"{type(e).__name__}: {e}"
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} {r['claim_id']:28s} {why}")
