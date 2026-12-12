@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 SRC = ROOT / ".venv-ext" / "src"
 GUARD = SRC / "quant-backtest-guard" / "scripts" / "quant_guard.py"
-SEEDS = {"dev": 0, "test": 1000}
+SEEDS = {"dev": 0, "test": 1000, "heldout": 2000}
 PERTURB_TOOLS = ["futureleak", "peekahead"]
 STATIC_TOOLS = ["quant_backtest_guard", "qtype"]
 TOOLS = PERTURB_TOOLS + STATIC_TOOLS
@@ -239,7 +239,7 @@ def tool_commit(d):
 def main():
     split = sys.argv[1]
     if split not in SEEDS:
-        sys.exit("split must be dev or test")
+        sys.exit("split must be dev, test or heldout")
     from benchmarks.registry import load_all
 
     ids = [c.id for c in load_all() if c.split == split]

@@ -1,0 +1,764 @@
+{
+ "manifest": {
+  "git_sha": "0a5866f",
+  "dirty": false,
+  "config": {
+   "split": "test"
+  },
+  "data_sha256": {},
+  "seeds": [
+   1000
+  ],
+  "python": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 3.1
+ },
+ "metrics": {
+  "n_mut": 50,
+  "hits": 11,
+  "recall": 0.22,
+  "recall_ci": [
+   0.1275391591451957,
+   0.35241549695482816
+  ],
+  "gap_mut": 39,
+  "clean_mut": 0,
+  "n_ctl": 15,
+  "fp": 0,
+  "gap_ctl": 13,
+  "clean_ctl": 2,
+  "silent_miss_mut": 0,
+  "by_class": {
+   "A": {
+    "hits": 3,
+    "gap": 5,
+    "n": 8
+   },
+   "B": {
+    "hits": 3,
+    "gap": 4,
+    "n": 7
+   },
+   "C": {
+    "hits": 1,
+    "gap": 6,
+    "n": 7
+   },
+   "D": {
+    "hits": 2,
+    "gap": 5,
+    "n": 7
+   },
+   "E": {
+    "hits": 0,
+    "gap": 7,
+    "n": 7
+   },
+   "F": {
+    "hits": 0,
+    "gap": 7,
+    "n": 7
+   },
+   "G": {
+    "hits": 2,
+    "gap": 5,
+    "n": 7
+   }
+  },
+  "gap_reasons": [
+   [
+    "no taint rule for .to_numpy",
+    24
+   ],
+   [
+    "no taint rule for .resample",
+    4
+   ],
+   [
+    "no taint rule for .sub",
+    2
+   ],
+   [
+    "no taint rule for .groupby",
+    2
+   ],
+   [
+    "no taint rule for .mul",
+    2
+   ],
+   [
+    "no taint rule for .device",
+    2
+   ],
+   [
+    "no taint rule for .reindex",
+    2
+   ],
+   [
+    "no taint rule for rolling().corr",
+    2
+   ],
+   [
+    "no taint rule for ._typ",
+    2
+   ],
+   [
+    "no taint rule for expanding().apply",
+    1
+   ],
+   [
+    "no taint rule for .dropna",
+    1
+   ],
+   [
+    "no taint rule for expanding().quantile",
+    1
+   ],
+   [
+    "converting to a plain array drops taint; use .numpy()",
+    1
+   ],
+   [
+    "output is DataFrame; taint was lost on the way",
+    1
+   ],
+   [
+    "no taint rule for .interpolate",
+    1
+   ],
+   [
+    "ValueError: No axis named 0.95 for object type DataFrame",
+    1
+   ],
+   [
+    "no taint rule for .reset_index",
+    1
+   ],
+   [
+    "no taint rule for .nlargest",
+    1
+   ],
+   [
+    "no taint rule for .nsmallest",
+    1
+   ]
+  ],
+  "cases": [
+   {
+    "id": "K07",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .sub",
+    "lead": null,
+    "seconds": 0.0021452999935718253
+   },
+   {
+    "id": "K08",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0009757999941939488
+   },
+   {
+    "id": "K09",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0006136999872978777
+   },
+   {
+    "id": "K10",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .groupby",
+    "lead": null,
+    "seconds": 0.0006120000034570694
+   },
+   {
+    "id": "K11",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for expanding().apply",
+    "lead": null,
+    "seconds": 0.0005390000005718321
+   },
+   {
+    "id": "K12",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "clean",
+    "gap": null,
+    "lead": null,
+    "seconds": 0.0016011000116122887
+   },
+   {
+    "id": "K13",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .sub",
+    "lead": null,
+    "seconds": 0.0005118999979458749
+   },
+   {
+    "id": "K14",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .mul",
+    "lead": null,
+    "seconds": 0.0008683000050950795
+   },
+   {
+    "id": "K15",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .dropna",
+    "lead": null,
+    "seconds": 0.0010707000037655234
+   },
+   {
+    "id": "K16",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for expanding().quantile",
+    "lead": null,
+    "seconds": 0.0005552000075113028
+   },
+   {
+    "id": "K17",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0005338000046322122
+   },
+   {
+    "id": "K18",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "converting to a plain array drops taint; use .numpy()",
+    "lead": null,
+    "seconds": 8.579999848734587e-05
+   },
+   {
+    "id": "K19",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "clean",
+    "gap": null,
+    "lead": null,
+    "seconds": 0.0019141999946441501
+   },
+   {
+    "id": "K20",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.001341299997875467
+   },
+   {
+    "id": "K21",
+    "cls": "ctl",
+    "kind": "control",
+    "status": "gap",
+    "gap": "no taint rule for .device",
+    "lead": null,
+    "seconds": 0.0007802000036463141
+   },
+   {
+    "id": "A04",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 1.0,
+    "seconds": 0.0016733000084059313
+   },
+   {
+    "id": "A05",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 5.0,
+    "seconds": 0.0015739000082248822
+   },
+   {
+    "id": "A06",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0004378000012366101
+   },
+   {
+    "id": "A07",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.00038750001112930477
+   },
+   {
+    "id": "A08",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "output is DataFrame; taint was lost on the way",
+    "lead": null,
+    "seconds": 0.14972450000641402
+   },
+   {
+    "id": "A09",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .reindex",
+    "lead": null,
+    "seconds": 0.0009845000022323802
+   },
+   {
+    "id": "A10",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 3.0,
+    "seconds": 0.0015100000018719584
+   },
+   {
+    "id": "A11",
+    "cls": "A",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.00107709999429062
+   },
+   {
+    "id": "B04",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 2.0,
+    "seconds": 0.0025727000029291958
+   },
+   {
+    "id": "B05",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 5.0,
+    "seconds": 0.0010715000098571181
+   },
+   {
+    "id": "B06",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0005056999943917617
+   },
+   {
+    "id": "B07",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0009105999924940988
+   },
+   {
+    "id": "B08",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0008252999978139997
+   },
+   {
+    "id": "B09",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 499.0,
+    "seconds": 0.00117859999591019
+   },
+   {
+    "id": "B10",
+    "cls": "B",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .interpolate",
+    "lead": null,
+    "seconds": 6.410000787582248e-05
+   },
+   {
+    "id": "C04",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 495.0,
+    "seconds": 0.0018754999910015613
+   },
+   {
+    "id": "C05",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .device",
+    "lead": null,
+    "seconds": 0.0008388999995077029
+   },
+   {
+    "id": "C06",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0006816999957663938
+   },
+   {
+    "id": "C07",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0005610000080196187
+   },
+   {
+    "id": "C08",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0011592000082600862
+   },
+   {
+    "id": "C09",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "ValueError: No axis named 0.95 for object type DataFrame",
+    "lead": null,
+    "seconds": 0.0006143000064184889
+   },
+   {
+    "id": "C10",
+    "cls": "C",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0008786999969743192
+   },
+   {
+    "id": "D04",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 5.0,
+    "seconds": 0.001401300003635697
+   },
+   {
+    "id": "D05",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for rolling().corr",
+    "lead": null,
+    "seconds": 0.0006325000140350312
+   },
+   {
+    "id": "D06",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0007643999997526407
+   },
+   {
+    "id": "D07",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0008978999976534396
+   },
+   {
+    "id": "D08",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 1.0,
+    "seconds": 0.0026273999974364415
+   },
+   {
+    "id": "D09",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for rolling().corr",
+    "lead": null,
+    "seconds": 0.0004966999986208975
+   },
+   {
+    "id": "D10",
+    "cls": "D",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0006868000054964796
+   },
+   {
+    "id": "E04",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .reset_index",
+    "lead": null,
+    "seconds": 0.00023320000036619604
+   },
+   {
+    "id": "E05",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 4.980000085197389e-05
+   },
+   {
+    "id": "E06",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .groupby",
+    "lead": null,
+    "seconds": 0.00044350000098347664
+   },
+   {
+    "id": "E07",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 4.9000009312294424e-05
+   },
+   {
+    "id": "E08",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 4.159999662078917e-05
+   },
+   {
+    "id": "E09",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .reindex",
+    "lead": null,
+    "seconds": 0.00010340000153519213
+   },
+   {
+    "id": "E10",
+    "cls": "E",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .resample",
+    "lead": null,
+    "seconds": 4.579999949783087e-05
+   },
+   {
+    "id": "F04",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.000782600007369183
+   },
+   {
+    "id": "F05",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0009701000089989975
+   },
+   {
+    "id": "F06",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0008480999968014657
+   },
+   {
+    "id": "F07",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.000905699998838827
+   },
+   {
+    "id": "F08",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0009580999903846532
+   },
+   {
+    "id": "F09",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0009494999976595864
+   },
+   {
+    "id": "F10",
+    "cls": "F",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .to_numpy",
+    "lead": null,
+    "seconds": 0.0010913000005530193
+   },
+   {
+    "id": "G03",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 479.0,
+    "seconds": 0.0009981000039260834
+   },
+   {
+    "id": "G04",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "leak",
+    "gap": null,
+    "lead": 489.0,
+    "seconds": 0.003766400011954829
+   },
+   {
+    "id": "G05",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .nlargest",
+    "lead": null,
+    "seconds": 0.00029999999969732016
+   },
+   {
+    "id": "G06",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .nsmallest",
+    "lead": null,
+    "seconds": 0.0006901000015204772
+   },
+   {
+    "id": "G07",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for .mul",
+    "lead": null,
+    "seconds": 7.869998808018863e-05
+   },
+   {
+    "id": "G08",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0007857999880798161
+   },
+   {
+    "id": "G09",
+    "cls": "G",
+    "kind": "mutant",
+    "status": "gap",
+    "gap": "no taint rule for ._typ",
+    "lead": null,
+    "seconds": 0.0013057000032858923
+   }
+  ],
+  "overhead": {
+   "500x8": {
+    "shift": 4.308174696148777,
+    "pct_change": 3.3763740034535483,
+    "rolling_mean": 1.8208955958662134,
+    "rolling_std": 1.7365876919917345,
+    "expanding_mean": 1.9200328515765914,
+    "cumsum": 2.2464452982487355,
+    "arith": 4.106204744884339,
+    "rank_axis1": 1.9589219402728848,
+    "ffill": 16.525312958201017,
+    "zscore_expanding": 2.705548005231758,
+    "ewm": 2.050925771224506,
+    "median": 2.2464452982487355
+   },
+   "5000x50": {
+    "shift": 2.919621331614955,
+    "pct_change": 2.261588810965938,
+    "rolling_mean": 1.972140537592782,
+    "rolling_std": 1.7563729448468477,
+    "expanding_mean": 1.955052561125176,
+    "cumsum": 2.1746419507062957,
+    "arith": 2.870734613883887,
+    "rank_axis1": 1.2379109588157797,
+    "ffill": 2.777892510890009,
+    "zscore_expanding": 2.0184950559116244,
+    "ewm": 2.244521201135131,
+    "median": 2.1746419507062957
+   }
+  }
+ }
+}

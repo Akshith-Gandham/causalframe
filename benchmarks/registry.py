@@ -46,4 +46,6 @@ def load_all():
     from benchmarks.controls import clean  # noqa: F401
     from benchmarks.mutants import class_a, class_b, class_c, class_d, class_e, class_f, class_g  # noqa: F401
 
+    from benchmarks.heldout import cls_a, cls_b, cls_c, cls_d, cls_e, cls_f, cls_g, cls_h, controls  # noqa: F401
+
     return CASES

@@ -16,7 +16,7 @@ from causalframe.stats import wilson
 
 warnings.simplefilter("ignore")
 ap = argparse.ArgumentParser()
-ap.add_argument("--split", required=True, choices=["dev", "test"])
+ap.add_argument("--split", required=True, choices=["dev", "test", "heldout"])
 ap.add_argument("--seed", type=int, required=True)
 ap.add_argument("--k", type=int, default=8)
 ap.add_argument("--probes", default="nan,shock,permute,gap")
