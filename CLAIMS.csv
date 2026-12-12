@@ -140,3 +140,12 @@ t.v2.heldout.fp,"Runtime taint v2, held-out: controls flagged",results/taint2_he
 t.overhead.small,"Taint overhead, median over ops, 500x8",results/taint2_test.json,overhead.500x8.median,2.2511210850119157,0.5,,,,0,"ratio to plain pandas, best of repeats"
 t.overhead.large,"Taint overhead, median over ops, 5000x50",results/taint2_test.json,overhead.5000x50.median,2.29195776804211,0.5,,,,0,
 t.overhead.ffill,"Taint overhead, ffill, 500x8 (worst op)",results/taint2_test.json,overhead.500x8.ffill,14.859649749851716,8.0,,,,0,
+w.ta.funcs,ta: public indicator functions audited,results/realworld_ta.json,n_funcs,81.0,1e-09,,,,0,"Real code, ta (bukosabino/ta) at commit a890410, function API, SPY and AAPL first 800 trading days, 10 audit seeds, flag on either frame"
+w.ta.variants,ta: function/option variants audited,results/realworld_ta.json,n_variants,166.0,1e-09,,,,0,"Real code, ta (bukosabino/ta) at commit a890410, function API, SPY and AAPL first 800 trading days, 10 audit seeds, flag on either frame"
+w.ta.flagged,ta: variants flagged by the canary,results/realworld_ta.json,n_flagged,14.0,1e-09,,,,0,"Real code, ta (bukosabino/ta) at commit a890410, function API, SPY and AAPL first 800 trading days, 10 audit seeds, flag on either frame"
+w.ta.errored,ta: variants that errored on every frame,results/realworld_ta.json,n_errored,0.0,1e-09,,,,0,"Real code, ta (bukosabino/ta) at commit a890410, function API, SPY and AAPL first 800 trading days, 10 audit seeds, flag on either frame"
+w.qt.cases,quant-trading: signal functions audited,results/realworld_qt.json,n,8.0,1e-09,,,,0,"Real code, je-suis-tm/quant-trading signal functions run on pandas 1.5.3, SPY and AAPL first 600 trading days, 10 audit seeds"
+w.star.spy.removed,Shooting Star (relaxed params): SPY entries removed by changing only the next day's High,results/shooting_star_repro.json,cases.SPY.relaxed.removed_by_changing_only_next_day_high,13.0,1e-09,,,,0,Default params produce 0 entries on SPY and AAPL
+w.star.spy.entries,Shooting Star (relaxed params): SPY entries tested,results/shooting_star_repro.json,cases.SPY.relaxed.tested,13.0,1e-09,,,,0,
+w.star.aapl.removed,Shooting Star (relaxed params): AAPL entries removed by changing only the next day's High,results/shooting_star_repro.json,cases.AAPL.relaxed.removed_by_changing_only_next_day_high,8.0,1e-09,,,,0,
+w.star.aapl.entries,Shooting Star (relaxed params): AAPL entries tested,results/shooting_star_repro.json,cases.AAPL.relaxed.tested,8.0,1e-09,,,,0,

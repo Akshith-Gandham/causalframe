@@ -18,3 +18,6 @@ Follow-up (HYPOTHESES.md amendments 4 and 5):
 5. Taint v1 on dev, test, held-out (`taint_*.json`); taint v2 (guard on labels of tainted selections, `.add/.sub/.mul/.div` rules) rerun on all three (`taint2_*.json`) after the X34 silent miss. v1 numbers stay reported.
 6. `robustness_heldout.json`: 30 audit seeds on the held-out set, no detector change.
 7. External tools on test and held-out rerun on a clean tree for provenance (first runs had dirty manifests); counts identical.
+
+Real-world run (HYPOTHESES.md amendment 6):
+8. `realworld_ta.json` (ta at a890410, pandas 3 venv), `realworld_qt.json` (pandas 1.5.3 venv `.venv-legacy`), `triage_ta.json`, `triage_qt.json`, `shooting_star_repro.json`. One run each. A first 3-seed smoke run of the ta script was stopped partway and discarded.

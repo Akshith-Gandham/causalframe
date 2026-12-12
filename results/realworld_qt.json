@@ -1,0 +1,223 @@
+{
+ "manifest": {
+  "git_sha": "9306b97",
+  "dirty": true,
+  "config": {},
+  "data_sha256": {
+   "data/realworld/SPY.csv": "5f531b6dc32d2a21fc5146c38e2d55c38686f521981027239e08c82d9e3c020a",
+   "data/realworld/AAPL.csv": "a82e954247a29e11ce1820410a39661f18fbe16f7e156c6fded445c7ff718028"
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "python": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 869.7
+ },
+ "metrics": {
+  "n": 8,
+  "flagged": [
+   "Heikin-Ashi",
+   "Shooting Star"
+  ],
+  "rows": [
+   {
+    "func": "MACD Oscillator",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "Awesome Oscillator (MACD part)",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "Awesome Oscillator (full)",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "Parabolic SAR",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "RSI",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": "nan@127: ValueError: cannot set using a slice indexer with a different length than the value"
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": "nan@127: ValueError: cannot set using a slice indexer with a different length than the value"
+     }
+    }
+   },
+   {
+    "func": "Heikin-Ashi",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 12,
+      "first": [
+       "nan",
+       248,
+       247,
+       5
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 7,
+      "first": [
+       "nan",
+       139,
+       137,
+       3
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "Shooting Star",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 557,
+      "first": [
+       "nan",
+       127,
+       36,
+       493
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 596,
+      "first": [
+       "nan",
+       127,
+       23,
+       148
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "Bollinger W pattern",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   }
+  ]
+ }
+}

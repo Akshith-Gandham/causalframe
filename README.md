@@ -98,6 +98,10 @@ make test
 make reproduce      # needs the cached price files and data/ built by scripts 03 to 06 (SEC fetch needs SEC_USER_AGENT set)
 ```
 
+## Real open-source code
+
+The canary, unchanged, was run on 81 indicator functions from `ta` and 8 signal functions from `je-suis-tm/quant-trading` (pre-registered, amendment 6). It found seven `ta` functions whose first few rows depend on the whole series (a `fill_value=series.mean()` pattern, and an `np.roll` wrap-around in KAMA), one documented forward-shift option, and one real look-ahead in a Shooting Star strategy that conditions entries on the next day's High and Close. The `ta` effects are confined to warm-up rows. The rest were clean in this audit, which is not proof. Details, reproducers and limits: [docs/REAL_WORLD.md](docs/REAL_WORLD.md).
+
 Data under `data/` is not committed. Every number above is a row in `CLAIMS.csv`, checked by `scripts/verify_claims.py` against `results/*.json`, each with a run manifest (git SHA, dirty flag, data checksums, seeds). Run history: [results/RERUN_LOG.md](results/RERUN_LOG.md).
 
 <details><summary>All verified claims</summary>
@@ -246,6 +250,15 @@ Data under `data/` is not committed. Every number above is a row in `CLAIMS.csv`
 | t.overhead.small | Taint overhead, median over ops, 500x8 | 2.251 |  |
 | t.overhead.large | Taint overhead, median over ops, 5000x50 | 2.292 |  |
 | t.overhead.ffill | Taint overhead, ffill, 500x8 (worst op) | 14.86 |  |
+| w.ta.funcs | ta: public indicator functions audited | 81 |  |
+| w.ta.variants | ta: function/option variants audited | 166 |  |
+| w.ta.flagged | ta: variants flagged by the canary | 14 |  |
+| w.ta.errored | ta: variants that errored on every frame | 0 |  |
+| w.qt.cases | quant-trading: signal functions audited | 8 |  |
+| w.star.spy.removed | Shooting Star (relaxed params): SPY entries removed by changing only the next day's High | 13 |  |
+| w.star.spy.entries | Shooting Star (relaxed params): SPY entries tested | 13 |  |
+| w.star.aapl.removed | Shooting Star (relaxed params): AAPL entries removed by changing only the next day's High | 8 |  |
+| w.star.aapl.entries | Shooting Star (relaxed params): AAPL entries tested | 8 |  |
 <!--/CLAIMS-->
 
 </details>

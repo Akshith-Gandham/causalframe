@@ -1,0 +1,39 @@
+{
+ "manifest": {
+  "git_sha": "9306b97",
+  "dirty": true,
+  "config": {},
+  "data_sha256": {
+   "data/realworld/SPY.csv": "5f531b6dc32d2a21fc5146c38e2d55c38686f521981027239e08c82d9e3c020a"
+  },
+  "seeds": [],
+  "python": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": null
+ },
+ "metrics": {
+  "mode": "qt",
+  "cases": [
+   {
+    "func": "Heikin-Ashi",
+    "option": "",
+    "last_row_changes_earlier_rows": 0,
+    "earliest_changed_row": null,
+    "latest_changed_row": null,
+    "n_rows": 600,
+    "changed_cols": []
+   },
+   {
+    "func": "Shooting Star",
+    "option": "",
+    "last_row_changes_earlier_rows": 322,
+    "earliest_changed_row": 11,
+    "latest_changed_row": 596,
+    "n_rows": 600,
+    "changed_cols": [
+     8
+    ]
+   }
+  ]
+ }
+}

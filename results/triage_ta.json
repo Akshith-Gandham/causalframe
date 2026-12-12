@@ -1,0 +1,185 @@
+{
+ "manifest": {
+  "git_sha": "9cc4e11",
+  "dirty": false,
+  "config": {},
+  "data_sha256": {
+   "data/realworld/SPY.csv": "5f531b6dc32d2a21fc5146c38e2d55c38686f521981027239e08c82d9e3c020a"
+  },
+  "seeds": [],
+  "python": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": null
+ },
+ "metrics": {
+  "mode": "ta",
+  "cases": [
+   {
+    "func": "ta.trend.dpo",
+    "option": "fillna=True",
+    "last_row_changes_earlier_rows": 11,
+    "earliest_changed_row": 0,
+    "latest_changed_row": 10,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.trend.ichimoku_a",
+    "option": "visual=True",
+    "last_row_changes_earlier_rows": 26,
+    "earliest_changed_row": 0,
+    "latest_changed_row": 25,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.trend.ichimoku_b",
+    "option": "visual=True",
+    "last_row_changes_earlier_rows": 26,
+    "earliest_changed_row": 0,
+    "latest_changed_row": 25,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.trend.kst",
+    "option": "default",
+    "last_row_changes_earlier_rows": 30,
+    "earliest_changed_row": 14,
+    "latest_changed_row": 43,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.trend.kst",
+    "option": "fillna=True",
+    "last_row_changes_earlier_rows": 44,
+    "earliest_changed_row": 0,
+    "latest_changed_row": 43,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.trend.kst_sig",
+    "option": "default",
+    "last_row_changes_earlier_rows": 38,
+    "earliest_changed_row": 14,
+    "latest_changed_row": 51,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.trend.kst_sig",
+    "option": "fillna=True",
+    "last_row_changes_earlier_rows": 52,
+    "earliest_changed_row": 0,
+    "latest_changed_row": 51,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.trend.trix",
+    "option": "fillna=True",
+    "last_row_changes_earlier_rows": 1,
+    "earliest_changed_row": 0,
+    "latest_changed_row": 0,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.trend.vortex_indicator_neg",
+    "option": "fillna=True",
+    "last_row_changes_earlier_rows": 13,
+    "earliest_changed_row": 1,
+    "latest_changed_row": 13,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.trend.vortex_indicator_pos",
+    "option": "fillna=True",
+    "last_row_changes_earlier_rows": 13,
+    "earliest_changed_row": 1,
+    "latest_changed_row": 13,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.momentum.kama",
+    "option": "default",
+    "last_row_changes_earlier_rows": 0,
+    "earliest_changed_row": null,
+    "latest_changed_row": null,
+    "n_rows": 800,
+    "changed_cols": []
+   },
+   {
+    "func": "ta.momentum.kama",
+    "option": "fillna=True",
+    "last_row_changes_earlier_rows": 213,
+    "earliest_changed_row": 1,
+    "latest_changed_row": 213,
+    "n_rows": 800,
+    "changed_cols": [
+     0
+    ]
+   },
+   {
+    "func": "ta.add_all_ta_features",
+    "option": "default",
+    "last_row_changes_earlier_rows": 52,
+    "earliest_changed_row": 0,
+    "latest_changed_row": 51,
+    "n_rows": 800,
+    "changed_cols": [
+     44,
+     45,
+     46,
+     56,
+     57
+    ]
+   },
+   {
+    "func": "ta.add_all_ta_features",
+    "option": "fillna=True",
+    "last_row_changes_earlier_rows": 214,
+    "earliest_changed_row": 0,
+    "latest_changed_row": 213,
+    "n_rows": 800,
+    "changed_cols": [
+     38,
+     39,
+     40,
+     41,
+     43,
+     44,
+     45,
+     46,
+     56,
+     57,
+     82
+    ]
+   }
+  ]
+ }
+}

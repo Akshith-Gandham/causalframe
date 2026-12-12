@@ -1,0 +1,43 @@
+{
+ "manifest": {
+  "git_sha": "f3ff250",
+  "dirty": false,
+  "config": {},
+  "data_sha256": {
+   "data/realworld/SPY.csv": "5f531b6dc32d2a21fc5146c38e2d55c38686f521981027239e08c82d9e3c020a",
+   "data/realworld/AAPL.csv": "a82e954247a29e11ce1820410a39661f18fbe16f7e156c6fded445c7ff718028"
+  },
+  "seeds": [],
+  "python": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": null
+ },
+ "metrics": {
+  "cases": {
+   "SPY": {
+    "default": {
+     "entries": 0,
+     "tested": 0,
+     "removed_by_changing_only_next_day_high": 0
+    },
+    "relaxed": {
+     "entries": 13,
+     "tested": 13,
+     "removed_by_changing_only_next_day_high": 13
+    }
+   },
+   "AAPL": {
+    "default": {
+     "entries": 0,
+     "tested": 0,
+     "removed_by_changing_only_next_day_high": 0
+    },
+    "relaxed": {
+     "entries": 8,
+     "tested": 8,
+     "removed_by_changing_only_next_day_high": 8
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,3886 @@
+{
+ "manifest": {
+  "git_sha": "9cc4e11",
+  "dirty": false,
+  "config": {
+   "ta_sha": "see data/realworld/ta HEAD"
+  },
+  "data_sha256": {
+   "data/realworld/SPY.csv": "5f531b6dc32d2a21fc5146c38e2d55c38686f521981027239e08c82d9e3c020a",
+   "data/realworld/AAPL.csv": "a82e954247a29e11ce1820410a39661f18fbe16f7e156c6fded445c7ff718028"
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "python": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 1777.0
+ },
+ "metrics": {
+  "n_variants": 166,
+  "n_funcs": 81,
+  "n_flagged": 14,
+  "flagged": [
+   [
+    "ta.trend.dpo",
+    "fillna=True"
+   ],
+   [
+    "ta.trend.ichimoku_a",
+    "visual=True"
+   ],
+   [
+    "ta.trend.ichimoku_b",
+    "visual=True"
+   ],
+   [
+    "ta.trend.kst",
+    "default"
+   ],
+   [
+    "ta.trend.kst",
+    "fillna=True"
+   ],
+   [
+    "ta.trend.kst_sig",
+    "default"
+   ],
+   [
+    "ta.trend.kst_sig",
+    "fillna=True"
+   ],
+   [
+    "ta.trend.trix",
+    "fillna=True"
+   ],
+   [
+    "ta.trend.vortex_indicator_neg",
+    "fillna=True"
+   ],
+   [
+    "ta.trend.vortex_indicator_pos",
+    "fillna=True"
+   ],
+   [
+    "ta.momentum.kama",
+    "default"
+   ],
+   [
+    "ta.momentum.kama",
+    "fillna=True"
+   ],
+   [
+    "ta.add_all_ta_features",
+    "default"
+   ],
+   [
+    "ta.add_all_ta_features",
+    "fillna=True"
+   ]
+  ],
+  "n_errored": 0,
+  "rows": [
+   {
+    "func": "ta.trend.adx",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.adx",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.adx_neg",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.adx_neg",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.adx_pos",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.adx_pos",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.aroon_down",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.aroon_down",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.aroon_up",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.aroon_up",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.cci",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.cci",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.dpo",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.dpo",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ema_indicator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ema_indicator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_a",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_a",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_a",
+    "option": "visual=True",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_b",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_b",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_b",
+    "option": "visual=True",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       782
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       794
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_base_line",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_base_line",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_base_line",
+    "option": "visual=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_conversion_line",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_conversion_line",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.ichimoku_conversion_line",
+    "option": "visual=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.kst",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 785,
+      "first": [
+       "nan",
+       170,
+       14,
+       785
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 785,
+      "first": [
+       "nan",
+       170,
+       14,
+       785
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.kst",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.kst_sig",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 785,
+      "first": [
+       "nan",
+       170,
+       14,
+       785
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 785,
+      "first": [
+       "nan",
+       170,
+       14,
+       785
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.kst_sig",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.macd",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.macd",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.macd_diff",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.macd_diff",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.macd_signal",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.macd_signal",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.mass_index",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.mass_index",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.psar_down",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.psar_down",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.psar_down_indicator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.psar_down_indicator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.psar_up",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.psar_up",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.psar_up_indicator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.psar_up_indicator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.sma_indicator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.sma_indicator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.stc",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.stc",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.trix",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.trix",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.vortex_indicator_neg",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.vortex_indicator_neg",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 798,
+      "first": [
+       "nan",
+       170,
+       1,
+       798
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 798,
+      "first": [
+       "nan",
+       170,
+       1,
+       798
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.vortex_indicator_pos",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.vortex_indicator_pos",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 798,
+      "first": [
+       "nan",
+       170,
+       1,
+       798
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 798,
+      "first": [
+       "nan",
+       170,
+       1,
+       798
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.wma_indicator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.trend.wma_indicator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.awesome_oscillator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.awesome_oscillator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.kama",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 790,
+      "first": [
+       "nan",
+       170,
+       9,
+       790
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 790,
+      "first": [
+       "nan",
+       170,
+       9,
+       790
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.kama",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 798,
+      "first": [
+       "nan",
+       170,
+       1,
+       798
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 798,
+      "first": [
+       "nan",
+       170,
+       1,
+       798
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.ppo",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.ppo",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.ppo_hist",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.ppo_hist",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.ppo_signal",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.ppo_signal",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.pvo",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.pvo",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.pvo_hist",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.pvo_hist",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.pvo_signal",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.pvo_signal",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.roc",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.roc",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.rsi",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.rsi",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.stoch",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.stoch",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.stoch_signal",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.stoch_signal",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.stochrsi",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.stochrsi",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.stochrsi_d",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.stochrsi_d",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.stochrsi_k",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.stochrsi_k",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.tsi",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.tsi",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.ultimate_oscillator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.ultimate_oscillator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.williams_r",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.momentum.williams_r",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.average_true_range",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.average_true_range",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_hband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_hband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_hband_indicator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_hband_indicator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_lband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_lband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_lband_indicator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_lband_indicator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_mavg",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_mavg",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_pband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_pband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_wband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.bollinger_wband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.donchian_channel_hband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.donchian_channel_hband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.donchian_channel_lband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.donchian_channel_lband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.donchian_channel_mband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.donchian_channel_mband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.donchian_channel_pband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.donchian_channel_pband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.donchian_channel_wband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.donchian_channel_wband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_hband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_hband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_hband_indicator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_hband_indicator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_lband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_lband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_lband_indicator",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_lband_indicator",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_mband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_mband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_pband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_pband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_wband",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.keltner_channel_wband",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.ulcer_index",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volatility.ulcer_index",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.acc_dist_index",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.acc_dist_index",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.chaikin_money_flow",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.chaikin_money_flow",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.ease_of_movement",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.ease_of_movement",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.force_index",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.force_index",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.money_flow_index",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.money_flow_index",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.negative_volume_index",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.negative_volume_index",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.on_balance_volume",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.on_balance_volume",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.sma_ease_of_movement",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.sma_ease_of_movement",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.volume_price_trend",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.volume_price_trend",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.volume_weighted_average_price",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.volume.volume_weighted_average_price",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.others.cumulative_return",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.others.cumulative_return",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.others.daily_log_return",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.others.daily_log_return",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.others.daily_return",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.others.daily_return",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 0,
+      "seeds": 10,
+      "max_lead": null,
+      "first": null,
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.add_all_ta_features",
+    "option": "default",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   },
+   {
+    "func": "ta.add_all_ta_features",
+    "option": "fillna=True",
+    "frames": {
+     "SPY": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     },
+     "AAPL": {
+      "hits": 10,
+      "seeds": 10,
+      "max_lead": 799,
+      "first": [
+       "nan",
+       170,
+       0,
+       799
+      ],
+      "nondet": false,
+      "error": null
+     }
+    }
+   }
+  ]
+ }
+}
