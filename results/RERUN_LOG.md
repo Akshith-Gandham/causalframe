@@ -17,3 +17,4 @@ Follow-up (HYPOTHESES.md amendments 4 and 5):
 4. External tools on dev and test: `external_dev.json`, `external_test.json`, each run once (tool commits recorded in the manifests).
 5. Taint v1 on dev, test, held-out (`taint_*.json`); taint v2 (guard on labels of tainted selections, `.add/.sub/.mul/.div` rules) rerun on all three (`taint2_*.json`) after the X34 silent miss. v1 numbers stay reported.
 6. `robustness_heldout.json`: 30 audit seeds on the held-out set, no detector change.
+7. External tools on test and held-out rerun on a clean tree for provenance (first runs had dirty manifests); counts identical.

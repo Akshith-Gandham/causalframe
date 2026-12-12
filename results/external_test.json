@@ -3,8 +3,8 @@
     "script": "scripts/12_external.py",
     "split": "test",
     "seed": 1000,
-    "git_sha": "0a5866f",
-    "dirty": true,
+    "git_sha": "87ba437",
+    "dirty": false,
     "python": "3.11.12",
     "packages": {
       "numpy": "2.4.6",
@@ -39,7 +39,7 @@
       }
     },
     "workers": 12,
-    "wall_seconds": 79.0,
+    "wall_seconds": 80.1,
     "n_cases": 65
   },
   "metrics": {
@@ -150,7 +150,7 @@
             ]
           }
         },
-        "seconds_total": 79.22
+        "seconds_total": 77.81
       },
       "peekahead": {
         "mutants": {
@@ -256,7 +256,7 @@
           "mutant": 0,
           "control": 0
         },
-        "seconds_total": 443.91
+        "seconds_total": 443.47
       },
       "quant_backtest_guard": {
         "mutants": {
@@ -366,7 +366,7 @@
           "mutant": 7,
           "control": 1
         },
-        "seconds_total": 1.48
+        "seconds_total": 0.62
       },
       "qtype": {
         "mutants": {
@@ -472,7 +472,7 @@
           "mutant": 0,
           "control": 0
         },
-        "seconds_total": 0.62
+        "seconds_total": 0.57
       }
     },
     "rows": [
@@ -485,13 +485,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.331
+            "seconds": 0.335
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 657,
-            "seconds": 6.018
+            "seconds": 7.161
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -504,7 +504,7 @@
             ],
             "warn_lookahead": true,
             "warn_any": true,
-            "seconds": 0.022
+            "seconds": 0.008
           },
           "qtype": {
             "status": "leak",
@@ -513,7 +513,7 @@
             ],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.002
           }
         }
       },
@@ -526,13 +526,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 1.039
+            "seconds": 0.869
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 653,
-            "seconds": 6.292
+            "seconds": 6.819
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -543,14 +543,14 @@
             ],
             "warn_lookahead": true,
             "warn_any": true,
-            "seconds": 0.018
+            "seconds": 0.011
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.006
           }
         }
       },
@@ -563,13 +563,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.35
+            "seconds": 0.274
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 598,
-            "seconds": 5.252
+            "seconds": 5.1
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -579,14 +579,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.02
+            "seconds": 0.007
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.0
           }
         }
       },
@@ -599,13 +599,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.16
+            "seconds": 0.14
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 612,
-            "seconds": 6.17
+            "seconds": 6.297
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -613,14 +613,14 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.02
+            "seconds": 0.0
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.01
           }
         }
       },
@@ -633,13 +633,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 8.081
+            "seconds": 7.968
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 599,
-            "seconds": 63.356
+            "seconds": 64.141
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -649,7 +649,7 @@
             ],
             "warn_lookahead": true,
             "warn_any": true,
-            "seconds": 0.076
+            "seconds": 0.0
           },
           "qtype": {
             "status": "clean",
@@ -669,13 +669,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.265
+            "seconds": 0.3
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 636,
-            "seconds": 6.059
+            "seconds": 5.815
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -685,14 +685,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.02
+            "seconds": 0.008
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.008
           }
         }
       },
@@ -705,13 +705,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.467
+            "seconds": 0.445
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 653,
-            "seconds": 6.885
+            "seconds": 6.003
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -722,14 +722,14 @@
             ],
             "warn_lookahead": true,
             "warn_any": true,
-            "seconds": 0.028
+            "seconds": 0.0
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.014
           }
         }
       },
@@ -742,13 +742,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.278
+            "seconds": 0.325
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 598,
-            "seconds": 5.87
+            "seconds": 5.646
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -758,14 +758,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.02
+            "seconds": 0.0
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.011
           }
         }
       },
@@ -778,13 +778,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.135
+            "seconds": 0.122
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 481,
-            "seconds": 6.569
+            "seconds": 6.224
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -796,14 +796,14 @@
             ],
             "warn_lookahead": true,
             "warn_any": true,
-            "seconds": 0.024
+            "seconds": 0.008
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.0
           }
         }
       },
@@ -816,13 +816,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.632
+            "seconds": 0.525
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 628,
-            "seconds": 6.121
+            "seconds": 5.628
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -832,14 +832,14 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.023
+            "seconds": 0.017
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.0
           }
         }
       },
@@ -852,13 +852,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.336
+            "seconds": 0.254
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 598,
-            "seconds": 5.22
+            "seconds": 5.39
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -866,14 +866,14 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.048
+            "seconds": 0.017
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.0
           }
         }
       },
@@ -886,13 +886,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.657
+            "seconds": 0.638
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 1,
             "calls": 599,
-            "seconds": 6.471
+            "seconds": 6.553
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -902,14 +902,14 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.02
+            "seconds": 0.008
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.0
           }
         }
       },
@@ -922,13 +922,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.178
+            "seconds": 0.182
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 1,
             "calls": 599,
-            "seconds": 5.602
+            "seconds": 5.14
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -938,7 +938,7 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.02
+            "seconds": 0.063
           },
           "qtype": {
             "status": "clean",
@@ -958,13 +958,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 1.572
+            "seconds": 1.477
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 598,
-            "seconds": 6.162
+            "seconds": 5.597
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -974,14 +974,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.02
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.003
           }
         }
       },
@@ -994,13 +994,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.162
+            "seconds": 0.192
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 477,
-            "seconds": 5.712
+            "seconds": 6.196
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1010,14 +1010,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.014
+            "seconds": 0.018
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.023
           }
         }
       },
@@ -1030,13 +1030,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 1.325
+            "seconds": 1.855
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 623,
-            "seconds": 5.26
+            "seconds": 5.41
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1046,7 +1046,7 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.021
+            "seconds": 0.008
           },
           "qtype": {
             "status": "clean",
@@ -1066,13 +1066,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.506
+            "seconds": 0.438
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 598,
-            "seconds": 7.277
+            "seconds": 7.454
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -1084,14 +1084,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.02
+            "seconds": 0.007
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.003
           }
         }
       },
@@ -1104,13 +1104,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.323
+            "seconds": 0.278
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 609,
-            "seconds": 4.862
+            "seconds": 5.549
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1120,14 +1120,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.047
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.021
+            "seconds": 0.005
           }
         }
       },
@@ -1140,13 +1140,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.172
+            "seconds": 0.266
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 598,
-            "seconds": 4.849
+            "seconds": 5.237
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1156,7 +1156,7 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.022
+            "seconds": 0.007
           },
           "qtype": {
             "status": "clean",
@@ -1176,13 +1176,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.145
+            "seconds": 0.094
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 280,
-            "seconds": 1.015
+            "seconds": 0.902
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -1192,14 +1192,14 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.02
+            "seconds": 0.0
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.015
           }
         }
       },
@@ -1212,13 +1212,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 3.299
+            "seconds": 2.896
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 629,
-            "seconds": 8.207
+            "seconds": 7.345
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1228,14 +1228,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.018
+            "seconds": 0.005
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.004
           }
         }
       },
@@ -1248,13 +1248,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.175
+            "seconds": 0.156
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 598,
-            "seconds": 4.622
+            "seconds": 4.136
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -1264,14 +1264,14 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.02
+            "seconds": 0.016
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.014
           }
         }
       },
@@ -1284,13 +1284,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.803
+            "seconds": 0.645
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 657,
-            "seconds": 7.81
+            "seconds": 7.632
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1300,14 +1300,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.023
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.002
           }
         }
       },
@@ -1320,13 +1320,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.594
+            "seconds": 0.74
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 657,
-            "seconds": 11.223
+            "seconds": 11.719
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -1338,7 +1338,7 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.02
+            "seconds": 0.005
           },
           "qtype": {
             "status": "leak",
@@ -1360,13 +1360,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 26.11
+            "seconds": 26.537
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 5,
             "calls": 627,
-            "seconds": 24.969
+            "seconds": 24.984
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -1378,7 +1378,7 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.016
+            "seconds": 0.006
           },
           "qtype": {
             "status": "leak",
@@ -1387,7 +1387,7 @@
             ],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.002
           }
         }
       },
@@ -1400,13 +1400,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 1.363
+            "seconds": 1.792
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 1,
             "calls": 599,
-            "seconds": 6.686
+            "seconds": 7.881
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1416,14 +1416,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.025
+            "seconds": 0.02
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.005
+            "seconds": 0.004
           }
         }
       },
@@ -1436,13 +1436,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.532
+            "seconds": 0.548
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 647,
-            "seconds": 10.438
+            "seconds": 9.309
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1452,7 +1452,7 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.028
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
@@ -1472,13 +1472,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.76
+            "seconds": 0.8
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 436,
-            "seconds": 5.011
+            "seconds": 5.148
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -1490,7 +1490,7 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.021
+            "seconds": 0.006
           },
           "qtype": {
             "status": "leak",
@@ -1512,13 +1512,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.367
+            "seconds": 0.377
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 4,
             "calls": 621,
-            "seconds": 4.804
+            "seconds": 4.999
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -1530,7 +1530,7 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.024
+            "seconds": 0.007
           },
           "qtype": {
             "status": "leak",
@@ -1552,13 +1552,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 2.01
+            "seconds": 2.003
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 284,
-            "seconds": 3.106
+            "seconds": 3.151
           },
           "quant_backtest_guard": {
             "status": "leak",
@@ -1568,7 +1568,7 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.018
+            "seconds": 0.019
           },
           "qtype": {
             "status": "leak",
@@ -1577,7 +1577,7 @@
             ],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.004
           }
         }
       },
@@ -1590,13 +1590,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.6
+            "seconds": 0.586
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 644,
-            "seconds": 9.985
+            "seconds": 9.198
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1606,14 +1606,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.019
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.005
+            "seconds": 0.004
           }
         }
       },
@@ -1626,13 +1626,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.722
+            "seconds": 0.563
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 615,
-            "seconds": 9.321
+            "seconds": 8.987
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1643,7 +1643,7 @@
             ],
             "warn_lookahead": true,
             "warn_any": true,
-            "seconds": 0.023
+            "seconds": 0.007
           },
           "qtype": {
             "status": "clean",
@@ -1663,13 +1663,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.643
+            "seconds": 0.64
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 644,
-            "seconds": 9.9
+            "seconds": 10.063
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1679,14 +1679,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.022
+            "seconds": 0.012
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.018
           }
         }
       },
@@ -1699,13 +1699,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 1.059
+            "seconds": 1.071
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 603,
-            "seconds": 7.569
+            "seconds": 8.682
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1713,7 +1713,7 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.02
+            "seconds": 0.007
           },
           "qtype": {
             "status": "clean",
@@ -1733,13 +1733,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.663
+            "seconds": 0.664
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 668,
-            "seconds": 8.145
+            "seconds": 8.933
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1749,14 +1749,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.044
+            "seconds": 0.022
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.012
+            "seconds": 0.006
           }
         }
       },
@@ -1769,13 +1769,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.342
+            "seconds": 0.345
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 772,
-            "seconds": 17.908
+            "seconds": 17.454
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1785,14 +1785,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.016
+            "seconds": 0.004
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.003
           }
         }
       },
@@ -1805,13 +1805,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.815
+            "seconds": 0.83
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 3,
             "calls": 627,
-            "seconds": 9.107
+            "seconds": 8.466
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1821,14 +1821,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.023
+            "seconds": 0.015
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.008
+            "seconds": 0.007
           }
         }
       },
@@ -1841,13 +1841,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.705
+            "seconds": 0.742
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 1,
             "calls": 265,
-            "seconds": 3.508
+            "seconds": 4.318
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1857,14 +1857,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.028
+            "seconds": 0.009
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.008
+            "seconds": 0.006
           }
         }
       },
@@ -1877,13 +1877,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.573
+            "seconds": 0.657
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 1,
             "calls": 248,
-            "seconds": 3.506
+            "seconds": 3.393
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1893,14 +1893,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.024
+            "seconds": 0.007
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.02
+            "seconds": 0.008
           }
         }
       },
@@ -1913,13 +1913,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.93
+            "seconds": 0.927
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 3,
             "calls": 680,
-            "seconds": 9.32
+            "seconds": 9.81
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1929,7 +1929,7 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.021
+            "seconds": 0.009
           },
           "qtype": {
             "status": "clean",
@@ -1949,13 +1949,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 1.086
+            "seconds": 1.109
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 5,
             "calls": 627,
-            "seconds": 10.544
+            "seconds": 11.625
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -1965,14 +1965,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.018
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.004
           }
         }
       },
@@ -1985,13 +1985,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 1.042
+            "seconds": 1.008
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 9,
             "calls": 631,
-            "seconds": 11.049
+            "seconds": 10.56
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2001,14 +2001,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.018
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.006
           }
         }
       },
@@ -2021,13 +2021,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.461
+            "seconds": 0.464
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 1,
             "calls": 265,
-            "seconds": 3.09
+            "seconds": 3.224
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2037,14 +2037,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.023
+            "seconds": 0.024
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.007
           }
         }
       },
@@ -2057,13 +2057,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.215
+            "seconds": 0.216
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 657,
-            "seconds": 6.535
+            "seconds": 6.639
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2071,14 +2071,14 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.019
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.004
           }
         }
       },
@@ -2091,13 +2091,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.466
+            "seconds": 0.547
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 193,
-            "seconds": 6.0
+            "seconds": 6.36
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2107,14 +2107,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.02
+            "seconds": 0.008
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.003
+            "seconds": 0.002
           }
         }
       },
@@ -2127,13 +2127,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 1.972
+            "seconds": 1.587
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 603,
-            "seconds": 6.231
+            "seconds": 5.587
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2143,7 +2143,7 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.018
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
@@ -2163,13 +2163,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 3.063
+            "seconds": 3.755
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 603,
-            "seconds": 5.655
+            "seconds": 5.979
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2180,14 +2180,14 @@
             ],
             "warn_lookahead": true,
             "warn_any": true,
-            "seconds": 0.016
+            "seconds": 0.005
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.006
           }
         }
       },
@@ -2200,13 +2200,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.21
+            "seconds": 0.248
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 639,
-            "seconds": 6.116
+            "seconds": 6.552
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2214,7 +2214,7 @@
             "warn_codes": [],
             "warn_lookahead": false,
             "warn_any": false,
-            "seconds": 0.018
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
@@ -2234,13 +2234,13 @@
           "futureleak": {
             "status": "clean",
             "detail": "causal",
-            "seconds": 0.154
+            "seconds": 0.15
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 429,
-            "seconds": 4.592
+            "seconds": 4.326
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2250,14 +2250,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.022
+            "seconds": 0.006
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.003
           }
         }
       },
@@ -2270,13 +2270,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 2.26
+            "seconds": 1.835
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 0,
             "calls": 388,
-            "seconds": 2.687
+            "seconds": 2.72
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2286,14 +2286,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.014
+            "seconds": 0.004
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.003
           }
         }
       },
@@ -2306,13 +2306,13 @@
           "futureleak": {
             "status": "clean",
             "detail": "causal",
-            "seconds": 0.264
+            "seconds": 0.212
           },
           "peekahead": {
             "status": "clean",
             "perturbation_errors": 0,
             "calls": 78,
-            "seconds": 1.884
+            "seconds": 1.471
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2322,14 +2322,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.02
+            "seconds": 0.021
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.026
+            "seconds": 0.028
           }
         }
       },
@@ -2342,13 +2342,13 @@
           "futureleak": {
             "status": "leak",
             "detail": "leak",
-            "seconds": 0.547
+            "seconds": 0.419
           },
           "peekahead": {
             "status": "leak",
             "perturbation_errors": 3,
             "calls": 264,
-            "seconds": 2.928
+            "seconds": 2.666
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2358,14 +2358,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.023
+            "seconds": 0.01
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.026
+            "seconds": 0.022
           }
         }
       },
@@ -2378,365 +2378,7 @@
           "futureleak": {
             "status": "clean",
             "detail": "causal",
-            "seconds": 0.173
-          },
-          "peekahead": {
-            "status": "clean",
-            "perturbation_errors": 0,
-            "calls": 78,
-            "seconds": 1.595
-          },
-          "quant_backtest_guard": {
-            "status": "clean",
-            "error_codes": [],
-            "warn_codes": [
-              "FRICTION_ZERO_COST"
-            ],
-            "warn_lookahead": false,
-            "warn_any": true,
-            "seconds": 0.024
-          },
-          "qtype": {
-            "status": "clean",
-            "rules": [],
-            "warn_codes": [],
-            "warn_any": false,
-            "seconds": 0.032
-          }
-        }
-      },
-      {
-        "id": "K10",
-        "cls": "ctl",
-        "kind": "control",
-        "split": "test",
-        "tools": {
-          "futureleak": {
-            "status": "clean",
-            "detail": "causal",
-            "seconds": 0.206
-          },
-          "peekahead": {
-            "status": "clean",
-            "perturbation_errors": 0,
-            "calls": 78,
-            "seconds": 1.332
-          },
-          "quant_backtest_guard": {
-            "status": "clean",
-            "error_codes": [],
-            "warn_codes": [
-              "FRICTION_ZERO_COST"
-            ],
-            "warn_lookahead": false,
-            "warn_any": true,
-            "seconds": 0.023
-          },
-          "qtype": {
-            "status": "clean",
-            "rules": [],
-            "warn_codes": [],
-            "warn_any": false,
-            "seconds": 0.024
-          }
-        }
-      },
-      {
-        "id": "K11",
-        "cls": "ctl",
-        "kind": "control",
-        "split": "test",
-        "tools": {
-          "futureleak": {
-            "status": "clean",
-            "detail": "causal",
-            "seconds": 1.41
-          },
-          "peekahead": {
-            "status": "clean",
-            "perturbation_errors": 0,
-            "calls": 78,
-            "seconds": 4.482
-          },
-          "quant_backtest_guard": {
-            "status": "clean",
-            "error_codes": [],
-            "warn_codes": [
-              "FRICTION_ZERO_COST"
-            ],
-            "warn_lookahead": false,
-            "warn_any": true,
-            "seconds": 0.02
-          },
-          "qtype": {
-            "status": "clean",
-            "rules": [],
-            "warn_codes": [],
-            "warn_any": false,
-            "seconds": 0.027
-          }
-        }
-      },
-      {
-        "id": "K12",
-        "cls": "ctl",
-        "kind": "control",
-        "split": "test",
-        "tools": {
-          "futureleak": {
-            "status": "clean",
-            "detail": "causal",
-            "seconds": 0.127
-          },
-          "peekahead": {
-            "status": "clean",
-            "perturbation_errors": 0,
-            "calls": 78,
-            "seconds": 1.808
-          },
-          "quant_backtest_guard": {
-            "status": "clean",
-            "error_codes": [],
-            "warn_codes": [
-              "FRICTION_ZERO_COST"
-            ],
-            "warn_lookahead": false,
-            "warn_any": true,
-            "seconds": 0.023
-          },
-          "qtype": {
-            "status": "clean",
-            "rules": [],
-            "warn_codes": [],
-            "warn_any": false,
-            "seconds": 0.026
-          }
-        }
-      },
-      {
-        "id": "K13",
-        "cls": "ctl",
-        "kind": "control",
-        "split": "test",
-        "tools": {
-          "futureleak": {
-            "status": "clean",
-            "detail": "causal",
-            "seconds": 0.231
-          },
-          "peekahead": {
-            "status": "clean",
-            "perturbation_errors": 0,
-            "calls": 78,
-            "seconds": 1.547
-          },
-          "quant_backtest_guard": {
-            "status": "clean",
-            "error_codes": [],
-            "warn_codes": [
-              "FRICTION_ZERO_COST"
-            ],
-            "warn_lookahead": false,
-            "warn_any": true,
-            "seconds": 0.02
-          },
-          "qtype": {
-            "status": "clean",
-            "rules": [],
-            "warn_codes": [],
-            "warn_any": false,
-            "seconds": 0.026
-          }
-        }
-      },
-      {
-        "id": "K14",
-        "cls": "ctl",
-        "kind": "control",
-        "split": "test",
-        "tools": {
-          "futureleak": {
-            "status": "clean",
-            "detail": "causal",
-            "seconds": 0.279
-          },
-          "peekahead": {
-            "status": "clean",
-            "perturbation_errors": 0,
-            "calls": 78,
-            "seconds": 1.603
-          },
-          "quant_backtest_guard": {
-            "status": "clean",
-            "error_codes": [],
-            "warn_codes": [
-              "FRICTION_ZERO_COST"
-            ],
-            "warn_lookahead": false,
-            "warn_any": true,
-            "seconds": 0.014
-          },
-          "qtype": {
-            "status": "clean",
-            "rules": [],
-            "warn_codes": [],
-            "warn_any": false,
-            "seconds": 0.028
-          }
-        }
-      },
-      {
-        "id": "K15",
-        "cls": "ctl",
-        "kind": "control",
-        "split": "test",
-        "tools": {
-          "futureleak": {
-            "status": "clean",
-            "detail": "causal",
-            "seconds": 0.2
-          },
-          "peekahead": {
-            "status": "clean",
-            "perturbation_errors": 0,
-            "calls": 78,
-            "seconds": 1.518
-          },
-          "quant_backtest_guard": {
-            "status": "clean",
-            "error_codes": [],
-            "warn_codes": [],
-            "warn_lookahead": false,
-            "warn_any": false,
-            "seconds": 0.018
-          },
-          "qtype": {
-            "status": "clean",
-            "rules": [],
-            "warn_codes": [],
-            "warn_any": false,
-            "seconds": 0.027
-          }
-        }
-      },
-      {
-        "id": "K16",
-        "cls": "ctl",
-        "kind": "control",
-        "split": "test",
-        "tools": {
-          "futureleak": {
-            "status": "clean",
-            "detail": "causal",
-            "seconds": 0.586
-          },
-          "peekahead": {
-            "status": "clean",
-            "perturbation_errors": 0,
-            "calls": 78,
-            "seconds": 1.984
-          },
-          "quant_backtest_guard": {
-            "status": "clean",
-            "error_codes": [],
-            "warn_codes": [
-              "FRICTION_ZERO_COST"
-            ],
-            "warn_lookahead": false,
-            "warn_any": true,
-            "seconds": 0.02
-          },
-          "qtype": {
-            "status": "clean",
-            "rules": [],
-            "warn_codes": [],
-            "warn_any": false,
-            "seconds": 0.024
-          }
-        }
-      },
-      {
-        "id": "K17",
-        "cls": "ctl",
-        "kind": "control",
-        "split": "test",
-        "tools": {
-          "futureleak": {
-            "status": "clean",
-            "detail": "causal",
-            "seconds": 0.281
-          },
-          "peekahead": {
-            "status": "clean",
-            "perturbation_errors": 0,
-            "calls": 78,
-            "seconds": 1.902
-          },
-          "quant_backtest_guard": {
-            "status": "clean",
-            "error_codes": [],
-            "warn_codes": [
-              "FRICTION_ZERO_COST"
-            ],
-            "warn_lookahead": false,
-            "warn_any": true,
-            "seconds": 0.024
-          },
-          "qtype": {
-            "status": "clean",
-            "rules": [],
-            "warn_codes": [],
-            "warn_any": false,
-            "seconds": 0.03
-          }
-        }
-      },
-      {
-        "id": "K18",
-        "cls": "ctl",
-        "kind": "control",
-        "split": "test",
-        "tools": {
-          "futureleak": {
-            "status": "clean",
-            "detail": "causal",
-            "seconds": 0.129
-          },
-          "peekahead": {
-            "status": "clean",
-            "perturbation_errors": 0,
-            "calls": 78,
-            "seconds": 1.42
-          },
-          "quant_backtest_guard": {
-            "status": "clean",
-            "error_codes": [],
-            "warn_codes": [
-              "FRICTION_ZERO_COST"
-            ],
-            "warn_lookahead": false,
-            "warn_any": true,
-            "seconds": 0.022
-          },
-          "qtype": {
-            "status": "clean",
-            "rules": [],
-            "warn_codes": [],
-            "warn_any": false,
-            "seconds": 0.028
-          }
-        }
-      },
-      {
-        "id": "K19",
-        "cls": "ctl",
-        "kind": "control",
-        "split": "test",
-        "tools": {
-          "futureleak": {
-            "status": "clean",
-            "detail": "causal",
-            "seconds": 0.172
+            "seconds": 0.103
           },
           "peekahead": {
             "status": "clean",
@@ -2752,14 +2394,372 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.02
+            "seconds": 0.008
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.004
+            "seconds": 0.026
+          }
+        }
+      },
+      {
+        "id": "K10",
+        "cls": "ctl",
+        "kind": "control",
+        "split": "test",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.161
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.476
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [
+              "FRICTION_ZERO_COST"
+            ],
+            "warn_lookahead": false,
+            "warn_any": true,
+            "seconds": 0.006
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.027
+          }
+        }
+      },
+      {
+        "id": "K11",
+        "cls": "ctl",
+        "kind": "control",
+        "split": "test",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.838
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 3.984
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [
+              "FRICTION_ZERO_COST"
+            ],
+            "warn_lookahead": false,
+            "warn_any": true,
+            "seconds": 0.009
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.014
+          }
+        }
+      },
+      {
+        "id": "K12",
+        "cls": "ctl",
+        "kind": "control",
+        "split": "test",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.11
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.642
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [
+              "FRICTION_ZERO_COST"
+            ],
+            "warn_lookahead": false,
+            "warn_any": true,
+            "seconds": 0.008
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.022
+          }
+        }
+      },
+      {
+        "id": "K13",
+        "cls": "ctl",
+        "kind": "control",
+        "split": "test",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.168
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.516
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [
+              "FRICTION_ZERO_COST"
+            ],
+            "warn_lookahead": false,
+            "warn_any": true,
+            "seconds": 0.007
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.022
+          }
+        }
+      },
+      {
+        "id": "K14",
+        "cls": "ctl",
+        "kind": "control",
+        "split": "test",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.22
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.282
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [
+              "FRICTION_ZERO_COST"
+            ],
+            "warn_lookahead": false,
+            "warn_any": true,
+            "seconds": 0.007
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.02
+          }
+        }
+      },
+      {
+        "id": "K15",
+        "cls": "ctl",
+        "kind": "control",
+        "split": "test",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.128
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.563
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [],
+            "warn_lookahead": false,
+            "warn_any": false,
+            "seconds": 0.007
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.022
+          }
+        }
+      },
+      {
+        "id": "K16",
+        "cls": "ctl",
+        "kind": "control",
+        "split": "test",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.494
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.83
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [
+              "FRICTION_ZERO_COST"
+            ],
+            "warn_lookahead": false,
+            "warn_any": true,
+            "seconds": 0.006
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.023
+          }
+        }
+      },
+      {
+        "id": "K17",
+        "cls": "ctl",
+        "kind": "control",
+        "split": "test",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.192
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.649
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [
+              "FRICTION_ZERO_COST"
+            ],
+            "warn_lookahead": false,
+            "warn_any": true,
+            "seconds": 0.007
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.029
+          }
+        }
+      },
+      {
+        "id": "K18",
+        "cls": "ctl",
+        "kind": "control",
+        "split": "test",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.087
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.342
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [
+              "FRICTION_ZERO_COST"
+            ],
+            "warn_lookahead": false,
+            "warn_any": true,
+            "seconds": 0.022
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.021
+          }
+        }
+      },
+      {
+        "id": "K19",
+        "cls": "ctl",
+        "kind": "control",
+        "split": "test",
+        "tools": {
+          "futureleak": {
+            "status": "clean",
+            "detail": "causal",
+            "seconds": 0.132
+          },
+          "peekahead": {
+            "status": "clean",
+            "perturbation_errors": 0,
+            "calls": 78,
+            "seconds": 1.504
+          },
+          "quant_backtest_guard": {
+            "status": "clean",
+            "error_codes": [],
+            "warn_codes": [
+              "FRICTION_ZERO_COST"
+            ],
+            "warn_lookahead": false,
+            "warn_any": true,
+            "seconds": 0.008
+          },
+          "qtype": {
+            "status": "clean",
+            "rules": [],
+            "warn_codes": [],
+            "warn_any": false,
+            "seconds": 0.003
           }
         }
       },
@@ -2772,13 +2772,13 @@
           "futureleak": {
             "status": "clean",
             "detail": "causal",
-            "seconds": 1.846
+            "seconds": 1.646
           },
           "peekahead": {
             "status": "clean",
             "perturbation_errors": 0,
             "calls": 78,
-            "seconds": 4.889
+            "seconds": 4.107
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2788,14 +2788,14 @@
             ],
             "warn_lookahead": false,
             "warn_any": true,
-            "seconds": 0.024
+            "seconds": 0.004
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.012
           }
         }
       },
@@ -2808,13 +2808,13 @@
           "futureleak": {
             "status": "clean",
             "detail": "causal",
-            "seconds": 1.658
+            "seconds": 1.484
           },
           "peekahead": {
             "status": "clean",
             "perturbation_errors": 0,
             "calls": 78,
-            "seconds": 4.998
+            "seconds": 4.635
           },
           "quant_backtest_guard": {
             "status": "clean",
@@ -2825,14 +2825,14 @@
             ],
             "warn_lookahead": true,
             "warn_any": true,
-            "seconds": 0.024
+            "seconds": 0.022
           },
           "qtype": {
             "status": "clean",
             "rules": [],
             "warn_codes": [],
             "warn_any": false,
-            "seconds": 0.006
+            "seconds": 0.012
           }
         }
       }
